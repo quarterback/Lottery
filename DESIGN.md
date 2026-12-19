@@ -65,4 +65,4 @@ Share images (`static/og-image.png`, 2400 by 1260) are pixel art cropped to the 
 
 ## Motion
 
-Numbers change in place. Only the team tokens on Cap Buffet's payroll chart travel (200ms ease out). Lottery Lab's progress bar is the only thing that animates while a run works. With reduced motion on, nothing animates.
+Numbers change in place. When a rule changes, Cap Buffet's chart tokens move to their new payroll position, table rows slide to their new order, and status words and payroll bars shift color and length, all in 200ms with ease out. Nothing animates on first load. Lottery Lab's progress bar is the only thing that animates while a run works. With reduced motion on, nothing animates.
