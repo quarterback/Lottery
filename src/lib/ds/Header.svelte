@@ -51,7 +51,7 @@
 
 <style>
   .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding: 8px clamp(16px, 3vw, 32px); border-bottom: 1px solid var(--line); background: var(--bg); }
-  .wm { display: flex; align-items: center; gap: 10px; min-height: var(--target); color: var(--ink); text-decoration: none; font-size: var(--t-lg); font-weight: 600; }
+  .wm { display: flex; align-items: center; gap: 10px; min-height: var(--target); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
   .mark { width: 14px; height: 14px; background: var(--mark); }
   .tabs { display: flex; gap: 24px; flex: 1; overflow-x: auto; scrollbar-width: none; }
   .tabs a { flex: none; display: flex; align-items: center; min-height: var(--target); color: var(--ink); text-decoration: none; font-size: var(--t-sm); font-weight: 500; }
@@ -66,4 +66,5 @@
   :global(.menu-item) { display: flex; align-items: center; min-height: var(--target); padding: 0 12px; border-radius: var(--radius); font-size: var(--t-sm); cursor: pointer; outline: none; }
   :global(.menu-item[data-highlighted]) { background: var(--surface); }
   :global(.menu-sep) { height: 1px; margin: 6px 4px; background: var(--line); }
+  @media (max-width: 480px) { .wm { font-size: 0.9375rem; gap: 8px; } }
 </style>

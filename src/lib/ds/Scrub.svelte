@@ -133,7 +133,9 @@
     border-radius: 0;
     background: none;
     font: inherit;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9em;
     font-variant-numeric: tabular-nums;
     cursor: ew-resize;
     touch-action: none;

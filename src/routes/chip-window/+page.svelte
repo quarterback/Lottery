@@ -161,14 +161,14 @@
     </section>
 
     <div class="results">
-      <div class="lede verdict">
-        <h1 class="vline">
-          {#if lead}
-            <span class="vtile" aria-hidden="true"><TeamTile {...look(lead.t.name)} size="lg" /></span>
-            <span class="verdict-num">{Math.round(lead.chips)}</span>
-            <span>chips for {lead.t.name}, {night === nights - 1 ? 'the most in the window and the No. 1 pick' : `the lead after game ${gameNo(night)}`}.</span>
-          {:else}
+      <div class="lede">
+        <h1>
+          {#if !lead}
             No team is in the window this season.
+          {:else if night === nights - 1}
+            {lead.t.name} finishes the window with {Math.round(lead.chips)} chips and the No. 1 pick.
+          {:else}
+            {lead.t.name} leads the window with {Math.round(lead.chips)} chips after game {gameNo(night)}.
           {/if}
         </h1>
         <p>{data.leagueName}, season {season.seasonNum} of {data.seasons.length}. {season.championName} won the title.</p>
@@ -191,9 +191,9 @@
       </div>
 
       <section aria-labelledby="pool-h">
+        <h2 class="tbl-h" id="pool-h">Chip standings after game {gameNo(night)}</h2>
         <div class="scroll" role="region" aria-labelledby="pool-h" tabindex="-1">
-          <table class="data">
-            <caption id="pool-h">Chip standings after game {gameNo(night)}</caption>
+          <table class="data" aria-labelledby="pool-h">
             <thead>
               <tr>
                 <th scope="col" class="n">Pick</th>
@@ -237,9 +237,9 @@
       </Figure>
 
       <section aria-labelledby="lb-h">
+        <h2 class="tbl-h" id="lb-h">Across all {count(data.seasonsCount)} seasons</h2>
         <div class="scroll" role="region" aria-labelledby="lb-h" tabindex="-1">
-          <table class="data">
-            <caption id="lb-h">Across all {count(data.seasonsCount)} seasons</caption>
+          <table class="data" aria-labelledby="lb-h">
             <thead><tr><th scope="col">Team</th><th scope="col" class="n">Titles</th><th scope="col" class="n">Playoff trips</th><th scope="col" class="n">Average chips</th></tr></thead>
             <tbody>
               {#each data.leaderboard as r (r.id)}
@@ -259,12 +259,8 @@
 
 <style>
   .intro { font-size: var(--t-sm); margin: 0; }
-  .verdict { padding: 16px 20px 14px; border-radius: 6px; }
-  .verdict p, .verdict .jump { color: var(--score-ink); }
-  .vline { margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--t-lg); font-weight: 500; line-height: 1.2; max-width: none; }
-  .vtile { display: inline-flex; }
+  .tbl-h { margin: 0 0 8px; }
   .tname { display: inline-flex; align-items: center; gap: 8px; }
-  @media (max-width: 640px) { .vline { font-size: var(--t-md, 1rem); } }
   .controls { display: grid; gap: 16px; }
   .season-step { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .night { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }

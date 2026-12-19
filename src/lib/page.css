@@ -9,7 +9,8 @@
 .results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; min-width: 0; }
 .results[aria-busy='true'] .dim { opacity: 0.55; transition: opacity 0.2s; }
 
-.lede h1 { margin: 0 0 8px; font-size: var(--t-xl); line-height: 1.2; font-weight: 600; max-width: 36ch; }
+.lede h1 { margin: 0 0 8px; font-size: var(--t-lg); line-height: 1.3; max-width: 40ch; }
+@media (max-width: 640px) { .lede h1 { font-size: 1.25rem; } }
 .lede p { margin: 0; color: var(--muted); font-size: var(--t-sm); }
 .status { min-height: 1.5em; font-size: var(--t-sm); display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .status progress { width: 160px; accent-color: var(--accent); }
@@ -33,8 +34,8 @@ fieldset.field legend { padding: 0; margin-bottom: 6px; font-size: var(--t-sm); 
 .segmented button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 
 .scroll { overflow-x: auto; position: relative; }
-table.data { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
-table.data caption { text-align: left; font-size: var(--t-lg); font-weight: 600; padding-bottom: 8px; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--t-xs); }
+table.data caption { text-align: left; font-family: var(--font-display); font-size: var(--t-lg); font-weight: 700; padding-bottom: 8px; }
 table.data th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
 table.data tbody th { text-align: left; font-weight: 600; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.data td { height: var(--row); padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }

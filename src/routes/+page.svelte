@@ -231,22 +231,15 @@
     </section>
 
     <div class="results" aria-busy={progress ? 'true' : 'false'}>
-      <div class="lede verdict">
+      <div class="lede">
         {#if !systems.length}
-          <h1 class="vline">Select a lottery system to start.</h1>
+          <h1>Select a lottery system to start.</h1>
         {:else if shown}
-          <h1 class="sr-only">{lede}</h1>
-          <ul class="vsys dim" aria-hidden="true">
-            {#each shown.results as r, i (r.system)}
-              {@const t = tankCount(r.m.tankCycles)}
-              <li>
-                <p class="vname"><span class="mark-{i + 1}"></span>{systemLabel(r.system)}</p>
-                <p class="vline"><span class="verdict-num">{t === 0 ? '0' : one(t)}</span> <span>{t === 1 ? 'team a season tanks late' : 'teams a season tank late'}</span></p>
-              </li>
-            {/each}
-          </ul>
+          <h1 class="dim">{lede}</h1>
+          <p class="dim">{shown.league.name}: {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</p>
+          <a class="jump" href="#setup">Change the league, systems or runs</a>
         {:else}
-          <h1 class="vline">Simulating seasons.</h1>
+          <h1>Simulating seasons.</h1>
         {/if}
         <div class="status" role="status">
           {#if progress}
@@ -254,45 +247,44 @@
             <span>Simulating: {progress.done} of {progress.total} runs done</span>
           {:else if failed}
             <span>{failed}</span>
-          {:else if shown && systems.length}
-            <span>{shown.league.name}: {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</span>
           {/if}
         </div>
-        {#if shown && systems.length}<a class="jump" href="#setup">Change the league, systems or runs</a>{/if}
       </div>
 
       {#if shown && systems.length}
-        <div class="scroll dim" role="region" aria-label="How the systems compare" tabindex="-1">
-          <table class="data stack">
-            <caption>How the systems compare</caption>
-            <thead>
-              <tr>
-                <th scope="col">Measure</th>
-                {#each shown.results as r, i (r.system)}
-                  <th scope="col" class="n"><span class="mark-{i + 1}" aria-hidden="true"></span> {systemLabel(r.system)}</th>
-                {/each}
-                <th scope="col">Better when</th>
-              </tr>
-            </thead>
-            <tbody>
-              {#each MEASURES as m (m.key)}
+        <section class="dim" aria-labelledby="cmp-h">
+          <h2 class="tbl-h" id="cmp-h">How the systems compare</h2>
+          <div class="scroll" role="region" aria-labelledby="cmp-h" tabindex="-1">
+            <table class="data stack" aria-labelledby="cmp-h">
+              <thead>
                 <tr>
-                  <th scope="row">
-                    <FormulaCard title={m.label} variant="term">
-                      {m.label}
-                      {#snippet card()}<p>{m.how}</p>{/snippet}
-                    </FormulaCard>
-                    <span class="sub">{m.note}</span>
-                  </th>
+                  <th scope="col">Measure</th>
                   {#each shown.results as r, i (r.system)}
-                    <td class="n" class:best={best(m, i)} data-label={systemLabel(r.system)}>{m.fmt(r.m[m.key] as number)}{#if best(m, i)}<span class="sr-only"> (better)</span>{/if}</td>
+                    <th scope="col" class="n"><span class="mark-{i + 1}" aria-hidden="true"></span> {systemLabel(r.system)}</th>
                   {/each}
-                  <td data-label="Better when">{BETTER[m.better]}</td>
+                  <th scope="col">Better when</th>
                 </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {#each MEASURES as m (m.key)}
+                  <tr>
+                    <th scope="row">
+                      <FormulaCard title={m.label} variant="term">
+                        {m.label}
+                        {#snippet card()}<p>{m.how}</p>{/snippet}
+                      </FormulaCard>
+                      <span class="sub">{m.note}</span>
+                    </th>
+                    {#each shown.results as r, i (r.system)}
+                      <td class="n" class:best={best(m, i)} data-label={systemLabel(r.system)}>{m.fmt(r.m[m.key] as number)}{#if best(m, i)}<span class="sr-only"> (better)</span>{/if}</td>
+                    {/each}
+                    <td data-label="Better when">{BETTER[m.better]}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <div class="dim">
           <Figure title="How hard the worst teams play, week by week" note="Average effort of the {worstWord} worst teams in each week of the season. A line that drops near the end means teams are giving up games for a better pick.">
@@ -377,16 +369,8 @@
 
 <style>
   .standings { display: grid; gap: 8px; }
+  .tbl-h { margin: 0 0 8px; }
   .std-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .std-head h2 { margin: 0; font-size: var(--t-lg); font-weight: 600; }
-  .verdict { padding: 16px 20px 14px; border-radius: 6px; }
-  .vline { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: var(--t-lg); font-weight: 500; line-height: 1.2; }
-  .vsys { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; }
-  .vname { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 600; }
-  .vname .mark-1 { border-top-color: #ffffff; }
-  .vname .mark-2 { border-top-color: #ffb27a; }
-  .verdict .status, .verdict p { color: var(--score-ink); }
-  .verdict .jump { color: #ffffff; }
   .tname { display: inline-flex; align-items: center; gap: 8px; }
-  @media (max-width: 640px) { .vline { font-size: var(--t-md, 1rem); } }
 </style>

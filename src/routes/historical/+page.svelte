@@ -56,6 +56,16 @@
     systems = on ? [...systems, id].slice(0, MAX_SYSTEMS) : systems.filter((s) => s !== id)
   }
 
+  /** The real winner's chance at No. 1 under each system shown, as one sentence. */
+  const odds = $derived.by(() => {
+    if (season.seasonPending) return ''
+    const parts = reports.flatMap((rep) => {
+      const row = rep.rows.find((r) => r.name === season.lotteryPick1)
+      return row ? [`${pctOf(row.pick1)} under ${systemLabel(rep.systemName)}`] : []
+    })
+    return parts.length ? `Their chance at the No. 1 pick: ${parts.join(', ')}.` : ''
+  })
+
   function moved(delta: number | null): string {
     if (delta === null) return 'Not known'
     if (delta === 0) return 'Same'
@@ -112,28 +122,15 @@
     </section>
 
     <div class="results">
-      <div class="lede verdict">
-        <h1 class="vline">
+      <div class="lede">
+        <h1>
           {#if season.seasonPending}
             {seasonKey}: the lottery has not been drawn yet.
           {:else}
-            <span class="vtile" aria-hidden="true"><TeamTile {...look(season.lotteryPick1 ?? "")} size="lg" /></span>
-            <span>{seasonKey}: the {season.lotteryPick1} won the No. 1 pick.</span>
+            {seasonKey}: the {season.lotteryPick1} won the No. 1 pick.
           {/if}
         </h1>
-        {#if !season.seasonPending && reports.length}
-          <ul class="vsys">
-            {#each reports as rep, i (rep.systemName)}
-              {@const row = rep.rows.find((r) => r.name === season.lotteryPick1)}
-              {#if row}
-                <li>
-                  <p class="vname"><span class="mark-{i + 1}" aria-hidden="true"></span>{systemLabel(rep.systemName)}</p>
-                  <p class="vnum"><span class="verdict-num">{pctOf(row.pick1)}</span> <span>chance they win it</span></p>
-                </li>
-              {/if}
-            {/each}
-          </ul>
-        {/if}
+        {#if odds.length}<p>{odds}</p>{/if}
         <p class="prose">{seasonNote(season.context)}</p>
         <a class="jump" href="#setup">Change the season or systems</a>
       </div>
@@ -192,16 +189,6 @@
   .team .tname { min-width: 11em; }
   .tname { display: inline-flex; align-items: center; gap: 8px; }
   .odds-h { margin: 0 0 12px; font-size: var(--t-lg); font-weight: 600; line-height: 1.25; }
-  @media (max-width: 640px) { .vline { font-size: var(--t-md, 1rem); } }
-  .verdict { padding: 16px 20px 14px; border-radius: 6px; }
-  .verdict p, .verdict .jump { color: var(--score-ink); }
-  .vline { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--t-lg); font-weight: 500; line-height: 1.2; max-width: none; }
-  .vtile { display: inline-flex; }
-  .vsys { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; }
-  .vname { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 600; }
-  .vname .mark-1 { border-top-color: #ffffff; }
-  .vname .mark-2 { border-top-color: #ffb27a; }
-  .vnum { margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: var(--t-md, 1rem); }
 </style>
 
 <Sheet bind:open={aboutOpen} title="About Lottery Lab" side>

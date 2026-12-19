@@ -30,14 +30,13 @@
     justify-content: center;
     flex: none;
     border-radius: 3px;
-    font-family: var(--font-cond);
+    font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: 0.02em;
     line-height: 1;
     white-space: nowrap;
   }
-  .tile--sm { min-width: 38px; height: 22px; padding: 0 5px; font-size: 15px; }
-  .tile--md { min-width: 46px; height: 30px; padding: 0 7px; font-size: 18px; }
-  .tile--lg { min-width: 56px; height: 38px; padding: 0 9px; font-size: 22px; }
+  .tile--sm { min-width: 38px; height: 22px; padding: 0 5px; font-size: 10px; }
+  .tile--md { min-width: 46px; height: 30px; padding: 0 6px; font-size: 12px; }
+  .tile--lg { min-width: 56px; height: 38px; padding: 0 8px; font-size: 15px; }
   img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 </style>
