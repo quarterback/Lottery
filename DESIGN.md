@@ -48,9 +48,9 @@ Each site has its own theme in `src/lib/theme.css`, loaded after the shared toke
 | Lottery Lab | #0c1538 | cobalt #1d3fcf | hot orange #ff4f1a | #eef1ff |
 | Ballot Buffet | #29101d | magenta #b3125e | teal #00a19a | #fcedf4 |
 
-Text is 4.5:1 or better on white and on each surface. The mark color is decorative and only appears in the wordmark and icon.
+Text is 4.5:1 or better on white and on each surface. The mark color only appears in the app icons, on the site's ink.
 
-Wordmarks live in `static/wordmark.svg`: a mark and the name in Unbounded, drawn as outlines so they need no font. The marks: payroll bars under a cap line (Cap Buffet), a lottery ball (Lottery Lab) and ranked bars (Ballot Buffet). The app icons in `static` use the same mark on the site's ink.
+Icons come from Phosphor Icons (fill weight, MIT License; `static/Phosphor-Icons-LICENSE.txt`): coins for Cap Buffet, a No. 1 number ball for Lottery Lab and a numbered list for Ballot Buffet. Each wordmark (`static/wordmark.svg`) sets the icon in the site's accent beside the name in Unbounded, drawn as outlines so it needs no font. The app icons and favicons use the same icon in the mark color on the site's ink.
 
 Share images (`static/og-image.png`, 2400 by 1260) are pixel art cropped to the link preview shape: a coin pusher of cash (Cap Buffet), a claw machine of players (Lottery Lab) and a coin pusher of chips and ballots (Ballot Buffet).
 

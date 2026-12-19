@@ -4,4 +4,5 @@
   <p>The Simulator compares up to two systems on the same simulated league. The Chip window screen plays out one proposal night by night. Real seasons replays a system on the actual standings of an NBA season and compares the odds with the real lottery result.</p>
   <p>Results are averages over many runs, so they show how a system tends to play out over time.</p>
   <p>Lottery Lab is a companion to <a href="https://capbuffet.com">Cap Buffet</a>, which tests salary cap rules.</p>
+  <p class="credit">Type: Unbounded (SIL Open Font License) and PP Neue Montreal Mono by Pangram Pangram. Icons: <a href="https://phosphoricons.com">Phosphor Icons</a> (MIT License).</p>
 </div>
