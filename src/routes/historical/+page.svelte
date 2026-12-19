@@ -6,6 +6,8 @@
   import Scrub from '../../lib/ds/Scrub.svelte'
   import Sheet from '../../lib/ds/Sheet.svelte'
   import About from '../../lib/About.svelte'
+  import TeamTile from '../../lib/ds/TeamTile.svelte'
+  import { loadIdentity, type Identity } from '../../lib/ds/identity'
   import { BRAND, TABS } from '../../lib/site'
   import { SYSTEM_MAP } from '../../engine/systems'
   import { runHistoricalLottery } from '../../engine/historical'
@@ -26,7 +28,15 @@
   let copied = $state(false)
   let aboutOpen = $state(false)
 
+  let identity = $state.raw<Identity | null>(null)
+  const look = (name: string) => ({
+    code: identity?.code('nba-history', name) ?? name.slice(0, 3).toUpperCase(),
+    color: identity?.color('nba-history', name) ?? null,
+    logo: identity?.logo('nba', identity?.code('nba-history', name) ?? '') ?? null,
+  })
+
   onMount(() => {
+    loadIdentity().then((id) => (identity = id))
     const q = readHash()
     const k = q.get('y')
     if (k && HISTORICAL_SEASONS[k]) seasonKey = k
@@ -49,8 +59,7 @@
   function moved(delta: number | null): string {
     if (delta === null) return 'Not known'
     if (delta === 0) return 'Same'
-    const n = Math.abs(delta)
-    return `${n} ${n === 1 ? 'spot' : 'spots'} ${delta > 0 ? 'later' : 'earlier'}`
+    return `${Math.abs(delta)} ${delta > 0 ? 'later' : 'earlier'}`
   }
 
   async function share() {
@@ -103,14 +112,28 @@
     </section>
 
     <div class="results">
-      <div class="lede">
-        <h1>
+      <div class="lede verdict">
+        <h1 class="vline">
           {#if season.seasonPending}
             {seasonKey}: the lottery has not been drawn yet.
           {:else}
-            {seasonKey}: the {season.lotteryPick1} won the No. 1 pick.
+            <span class="vtile" aria-hidden="true"><TeamTile {...look(season.lotteryPick1 ?? "")} size="lg" /></span>
+            <span>{seasonKey}: the {season.lotteryPick1} won the No. 1 pick.</span>
           {/if}
         </h1>
+        {#if !season.seasonPending && reports.length}
+          <ul class="vsys">
+            {#each reports as rep, i (rep.systemName)}
+              {@const row = rep.rows.find((r) => r.name === season.lotteryPick1)}
+              {#if row}
+                <li>
+                  <p class="vname"><span class="mark-{i + 1}" aria-hidden="true"></span>{systemLabel(rep.systemName)}</p>
+                  <p class="vnum"><span class="verdict-num">{pctOf(row.pick1)}</span> <span>chance they win it</span></p>
+                </li>
+              {/if}
+            {/each}
+          </ul>
+        {/if}
         <p class="prose">{seasonNote(season.context)}</p>
         <a class="jump" href="#setup">Change the season or systems</a>
       </div>
@@ -119,11 +142,11 @@
         <p>Select a lottery system to replay this season.</p>
       {/if}
 
-      {#each reports as rep (rep.systemName)}
-        <section>
+      {#each reports as rep, i (rep.systemName)}
+        <section aria-labelledby="odds-{i}">
+          <h2 class="odds-h" id="odds-{i}">{systemLabel(rep.systemName)}: {season.seasonPending ? 'simulated odds' : 'simulated odds against the real lottery'}</h2>
           <div class="scroll" role="region" aria-label="{systemLabel(rep.systemName)} odds" tabindex="-1">
-            <table class="data">
-              <caption>{systemLabel(rep.systemName)}: {season.seasonPending ? 'simulated odds' : 'simulated odds against the real lottery'}</caption>
+            <table class="data" aria-labelledby="odds-{i}">
               <thead>
                 <tr>
                   <th scope="col">Team</th>
@@ -132,7 +155,7 @@
                   <th scope="col" class="n">Likely pick</th>
                   {#if !season.seasonPending}
                     <th scope="col" class="n">Real pick</th>
-                    <th scope="col" class="n">Difference</th>
+                    <th scope="col" class="n">Spots moved</th>
                   {/if}
                   <th scope="col" class="n">No. 1 chance</th>
                   <th scope="col" class="n">Top 4 chance</th>
@@ -141,7 +164,7 @@
               <tbody>
                 {#each rep.rows as r (r.name)}
                   <tr>
-                    <td class="team">{r.name}</td>
+                    <td class="team"><span class="tname"><TeamTile {...look(r.name)} size="sm" />{r.name}</span></td>
                     <td class="n">{r.wins}-{r.losses}</td>
                     <td class="n">{r.seed}</td>
                     <td class="n">{r.simPick}</td>
@@ -159,14 +182,26 @@
         </section>
       {/each}
       {#if reports.length && !season.seasonPending}
-        <p class="help">Record rank 1 is the worst team. Difference compares the real pick with the likely pick. Real picks after the top four follow the order in the season's standings.</p>
+        <p class="help">Record rank 1 is the worst team. Spots moved compares the real pick with the likely pick. Real picks after the top four follow the order in the season's standings.</p>
       {/if}
     </div>
   </div>
 </main>
 
 <style>
-  .team { white-space: nowrap; }
+  .team .tname { min-width: 11em; }
+  .tname { display: inline-flex; align-items: center; gap: 8px; }
+  .odds-h { margin: 0 0 12px; font-size: var(--t-lg); font-weight: 600; line-height: 1.25; }
+  @media (max-width: 640px) { .vline { font-size: var(--t-md, 1rem); } }
+  .verdict { padding: 16px 20px 14px; border-radius: 6px; }
+  .verdict p, .verdict .jump { color: var(--score-ink); }
+  .vline { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--t-lg); font-weight: 500; line-height: 1.2; max-width: none; }
+  .vtile { display: inline-flex; }
+  .vsys { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; }
+  .vname { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 600; }
+  .vname .mark-1 { border-top-color: #ffffff; }
+  .vname .mark-2 { border-top-color: #ffb27a; }
+  .vnum { margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: var(--t-md, 1rem); }
 </style>
 
 <Sheet bind:open={aboutOpen} title="About Lottery Lab" side>

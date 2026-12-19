@@ -15,4 +15,9 @@ The version below goes up with every change. Each repo's AAR records which versi
 - `Switch.svelte`: on/off switch that shows its state by position and the word On or Off.
 - `Toast.svelte`: message with one action, such as Undo or Reload.
 - `RulePicker.svelte`: the grouped "Add a rule" sheet.
+- `TeamTile.svelte`: a team's code in the condensed face on its own color, or its logo. The shared mark of both sites.
+- `color.ts`: picks white or ink text for a team color.
+- `identity.ts`: loads team colors from `/data/team-colors.json` and optional logos listed in `/logos/index.json`.
+- `FormulaCard.svelte`: a computed number or term that opens a card explaining itself on hover, focus or tap. Cards nest.
+- `UI-TEXT.md` and `ui-text-check.mjs`: the UI text standard and its pattern check.
 - `types.ts`: menu and picker item types.

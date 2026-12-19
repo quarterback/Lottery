@@ -33,3 +33,8 @@ export function seasonNote(text: string): string {
     .replace(/\bAGAIN\b/g, 'again')
     .replace(/\bHS player\b/g, 'high school player')
 }
+
+/** AP style: zero through nine in words, 10 and up as numerals. */
+export function spell(n: number): string {
+  return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n)
+}

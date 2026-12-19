@@ -9,6 +9,8 @@
   import Figure from '../../lib/charts/Figure.svelte'
   import LineChart from '../../lib/charts/LineChart.svelte'
   import About from '../../lib/About.svelte'
+  import TeamTile from '../../lib/ds/TeamTile.svelte'
+  import { loadIdentity, type Identity } from '../../lib/ds/identity'
   import { BRAND, TABS } from '../../lib/site'
   import { LEAGUE_LIST, getLeague } from '../../engine/leagues'
   import { simulateChipWindowLeague, STATUS_LOTTERY, STATUS_PLAYIN, type CWTeam } from '../../engine/chipWindow'
@@ -30,7 +32,15 @@
   let copied = $state(false)
   let aboutOpen = $state(false)
 
+  let identity = $state.raw<Identity | null>(null)
+  const look = (name: string) => ({
+    code: identity?.code(leagueId, name) ?? name.slice(0, 3).toUpperCase(),
+    color: identity?.color(leagueId, name) ?? null,
+    logo: identity?.logo(leagueId, name) ?? null,
+  })
+
   onMount(() => {
+    loadIdentity().then((id) => (identity = id))
     const q = readHash()
     const l = q.get('l')
     if (l && LEAGUE_LIST.some((x) => x.id === l)) leagueId = l
@@ -91,6 +101,7 @@
     const pick = new Map(lottery.map((t, i) => [t.id, i + 1]))
     return [...teams].sort((a, b) => chipsAt(b) - chipsAt(a) || a.wins60 - b.wins60 || a.id - b.id).map((t) => ({ t, chips: chipsAt(t), pick: pick.get(t.id) ?? null }))
   })
+  const lead = $derived(pool.find((r) => r.pick === 1))
   const maxChips = $derived(Math.max(100, ...season.teams.flatMap((t) => [t.chipsStart, ...t.chipTrajectory])))
   const leaders = $derived(pool.slice(0, 2).map((r) => r.t.id))
 
@@ -150,12 +161,14 @@
     </section>
 
     <div class="results">
-      <div class="lede">
-        <h1>
-          {#if night === nights - 1}
-            {pool.find((r) => r.pick === 1)?.t.name ?? 'No team'} finishes the window with the most chips and the No. 1 pick.
+      <div class="lede verdict">
+        <h1 class="vline">
+          {#if lead}
+            <span class="vtile" aria-hidden="true"><TeamTile {...look(lead.t.name)} size="lg" /></span>
+            <span class="verdict-num">{Math.round(lead.chips)}</span>
+            <span>chips for {lead.t.name}, {night === nights - 1 ? 'the most in the window and the No. 1 pick' : `the lead after game ${gameNo(night)}`}.</span>
           {:else}
-            {pool.find((r) => r.pick === 1)?.t.name ?? 'No team'} leads the window after game {gameNo(night)}.
+            No team is in the window this season.
           {/if}
         </h1>
         <p>{data.leagueName}, season {season.seasonNum} of {data.seasons.length}. {season.championName} won the title.</p>
@@ -195,7 +208,7 @@
               {#each pool as r (r.t.id)}
                 <tr>
                   <td class="n">{r.pick ?? ''}</td>
-                  <td>{r.t.name}{#if r.t.doubled && r.t.doubleNight === night}<span class="sub">Doubled its bet this game</span>{/if}</td>
+                  <td><span class="tname"><TeamTile {...look(r.t.name)} size="sm" />{r.t.name}</span>{#if r.t.doubled && r.t.doubleNight === night}<span class="sub">Doubled its bet this game</span>{/if}</td>
                   <td class="n">{Math.round(r.chips)}</td>
                   <td class="bar-col" aria-hidden="true"><span class="bar"><span style="width: {Math.min(100, (r.chips / maxChips) * 100)}%"></span></span></td>
                   <td>{statusLabel(r.t.status)}</td>
@@ -246,6 +259,12 @@
 
 <style>
   .intro { font-size: var(--t-sm); margin: 0; }
+  .verdict { padding: 16px 20px 14px; border-radius: 6px; }
+  .verdict p, .verdict .jump { color: var(--score-ink); }
+  .vline { margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--t-lg); font-weight: 500; line-height: 1.2; max-width: none; }
+  .vtile { display: inline-flex; }
+  .tname { display: inline-flex; align-items: center; gap: 8px; }
+  @media (max-width: 640px) { .vline { font-size: var(--t-md, 1rem); } }
   .controls { display: grid; gap: 16px; }
   .season-step { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .night { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }

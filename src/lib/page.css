@@ -36,10 +36,11 @@ fieldset.field legend { padding: 0; margin-bottom: 6px; font-size: var(--t-sm); 
 table.data { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
 table.data caption { text-align: left; font-size: var(--t-lg); font-weight: 600; padding-bottom: 8px; }
 table.data th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
-table.data tbody th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data tbody th { text-align: left; font-weight: 600; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data td { height: var(--row); padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 table.data .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.data th.n { text-align: right; }
+table.data thead th { white-space: normal; padding-inline: 6px; }
 table.data tr.line td { border-bottom: 2px dashed var(--ink); padding: 4px 10px; font-size: var(--t-xs); font-weight: 600; color: var(--ink); background: var(--surface); }
 table.data .sub { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-xs); max-width: 46ch; }
 table.data .best { font-weight: 700; }

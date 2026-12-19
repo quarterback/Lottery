@@ -11,6 +11,10 @@
   import BarChart from '../lib/charts/BarChart.svelte'
   import Key from '../lib/charts/Key.svelte'
   import About from '../lib/About.svelte'
+  import FormulaCard from '../lib/ds/FormulaCard.svelte'
+  import TeamTile from '../lib/ds/TeamTile.svelte'
+  import { loadIdentity, type Identity } from '../lib/ds/identity'
+  import { spell } from '../lib/format'
   import { BRAND, TABS } from '../lib/site'
   import { LEAGUE_LIST, getLeague, type LeagueConfig } from '../engine/leagues'
   import type { MetricsBundle } from '../engine/types'
@@ -38,8 +42,10 @@
   let standingsFor = $state(0)
 
   const league = $derived(getLeague(leagueId))
+  let identity = $state.raw<Identity | null>(null)
 
   onMount(() => {
+    loadIdentity().then((id) => (identity = id))
     const h = location.hash
     if (h.startsWith('#/chip-window')) return void goto('/chip-window', { replaceState: true })
     if (h.startsWith('#/historical')) return void goto('/historical', { replaceState: true })
@@ -126,15 +132,25 @@
     return `${first} ${second}`
   })
 
-  type Measure = { key: keyof MetricsBundle; label: string; note: string; better: 'lower' | 'higher' | 'neither'; fmt: (v: number) => string }
-  const MEASURES: Measure[] = [
-    { key: 'tankCycles', label: 'Teams tanking per season', note: 'Teams that stop trying late in the season to improve their pick.', better: 'lower', fmt: one },
-    { key: 'lateSeasonEffort', label: 'Late-season effort', note: 'How hard the six worst teams play at the end of the season compared with the start. 1.00 is full effort.', better: 'higher', fmt: (v) => v.toFixed(2) },
-    { key: 'repeatTop1Frequency', label: 'Repeat No. 1 picks', note: 'How often a team that won the No. 1 pick wins it again within five years.', better: 'lower', fmt: pct },
-    { key: 'giniTop5', label: 'How concentrated the top 5 picks are', note: '0 means the picks spread evenly across teams. 1 means one team gets them all.', better: 'lower', fmt: (v) => v.toFixed(2) },
-    { key: 'competitiveBalance', label: 'Spread of team wins', note: 'The standard deviation of wins in a season. Lower means a tighter league.', better: 'lower', fmt: one },
-    { key: 'avgWinsTop3Recipients', label: 'Wins of teams that land a top 3 pick', note: 'Lower means the worst teams get the best picks.', better: 'neither', fmt: one },
-  ]
+  /** The engine tracks the worst fifth of the league, and never fewer than two teams. */
+  const worstN = (lg: LeagueConfig) => Math.max(2, Math.floor(lg.numTeams / 5))
+
+  const worstWord = $derived(spell(worstN(shown?.league ?? league)))
+
+  type Measure = { key: keyof MetricsBundle; label: string; note: string; how: string; better: 'lower' | 'higher' | 'neither'; fmt: (v: number) => string }
+  const MEASURES = $derived.by((): Measure[] => {
+    const lg = shown?.league ?? league
+    const worst = spell(worstN(lg))
+    const weeks = lg.weeksPerSeason
+    return [
+      { key: 'tankCycles', label: 'Teams tanking per season', note: 'Teams that stop trying late in the season to improve their pick.', how: 'A team counts once in a season if its effort drops below 0.70 in any of the last 8 weeks. The figure is the average across every simulated season.', better: 'lower', fmt: one },
+      { key: 'lateSeasonEffort', label: 'Late-season effort', note: `How hard the ${worst} worst teams play at the end of the season compared with the start. 1.00 is full effort.`, how: `Average effort of the ${worst} worst teams in the last 8 weeks, divided by their average effort in the first ${Math.max(1, weeks - 12)} weeks.`, better: 'higher', fmt: (v) => v.toFixed(2) },
+      { key: 'repeatTop1Frequency', label: 'Repeat No. 1 picks', note: 'How often a team that won the No. 1 pick wins it again within five years.', how: 'Drafts where the No. 1 pick went to a team that also had it in one of the four drafts before, divided by all drafts.', better: 'lower', fmt: pct },
+      { key: 'giniTop5', label: 'How concentrated the top 5 picks are', note: '0 means the picks spread evenly across teams. 1 means one team gets them all.', how: 'Count the top 5 picks each team gets across all seasons, then take the Gini coefficient of those counts.', better: 'lower', fmt: (v) => v.toFixed(2) },
+      { key: 'competitiveBalance', label: 'Spread of team wins', note: 'The standard deviation of wins in a season. Lower means a tighter league.', how: 'The standard deviation of team wins in each season, averaged across every simulated season.', better: 'lower', fmt: one },
+      { key: 'avgWinsTop3Recipients', label: 'Wins of teams that land a top 3 pick', note: 'Lower means the worst teams get the best picks.', how: 'Average wins, in the season before the draft, of each team that gets one of the first three picks.', better: 'neither', fmt: one },
+    ]
+  })
   const BETTER = { lower: 'Lower', higher: 'Higher', neither: 'Your call' }
   function best(m: Measure, i: number): boolean {
     if (!shown || shown.results.length < 2 || m.better === 'neither') return false
@@ -162,6 +178,9 @@
       .map((id) => ({
         id,
         name: lg.teamNames[id] ?? `Team ${id + 1}`,
+        code: identity?.code(lg.id, lg.teamNames[id] ?? '') ?? String(id + 1),
+        color: identity?.color(lg.id, lg.teamNames[id] ?? '') ?? null,
+        logo: identity?.logo(lg.id, lg.teamNames[id] ?? '') ?? null,
         wins: m.avgWinsByTeam.get(id) ?? 0,
         pick1: m.pick1ByTeam.get(id) ?? 0,
         top5: (m.pickDistribution.get(id) ?? []).reduce((s, v) => s + v, 0),
@@ -212,15 +231,22 @@
     </section>
 
     <div class="results" aria-busy={progress ? 'true' : 'false'}>
-      <div class="lede">
+      <div class="lede verdict">
         {#if !systems.length}
-          <h1>Select a lottery system to start.</h1>
+          <h1 class="vline">Select a lottery system to start.</h1>
         {:else if shown}
-          <h1 class="dim">{lede}</h1>
-          <p class="dim">{shown.league.name}: {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</p>
-          <a class="jump" href="#setup">Change the league, systems or runs</a>
+          <h1 class="sr-only">{lede}</h1>
+          <ul class="vsys dim" aria-hidden="true">
+            {#each shown.results as r, i (r.system)}
+              {@const t = tankCount(r.m.tankCycles)}
+              <li>
+                <p class="vname"><span class="mark-{i + 1}"></span>{systemLabel(r.system)}</p>
+                <p class="vline"><span class="verdict-num">{t === 0 ? '0' : one(t)}</span> <span>{t === 1 ? 'team a season tanks late' : 'teams a season tank late'}</span></p>
+              </li>
+            {/each}
+          </ul>
         {:else}
-          <h1>Simulating seasons.</h1>
+          <h1 class="vline">Simulating seasons.</h1>
         {/if}
         <div class="status" role="status">
           {#if progress}
@@ -228,8 +254,11 @@
             <span>Simulating: {progress.done} of {progress.total} runs done</span>
           {:else if failed}
             <span>{failed}</span>
+          {:else if shown && systems.length}
+            <span>{shown.league.name}: {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</span>
           {/if}
         </div>
+        {#if shown && systems.length}<a class="jump" href="#setup">Change the league, systems or runs</a>{/if}
       </div>
 
       {#if shown && systems.length}
@@ -248,7 +277,13 @@
             <tbody>
               {#each MEASURES as m (m.key)}
                 <tr>
-                  <th scope="row">{m.label}<span class="sub">{m.note}</span></th>
+                  <th scope="row">
+                    <FormulaCard title={m.label} variant="term">
+                      {m.label}
+                      {#snippet card()}<p>{m.how}</p>{/snippet}
+                    </FormulaCard>
+                    <span class="sub">{m.note}</span>
+                  </th>
                   {#each shown.results as r, i (r.system)}
                     <td class="n" class:best={best(m, i)} data-label={systemLabel(r.system)}>{m.fmt(r.m[m.key] as number)}{#if best(m, i)}<span class="sr-only"> (better)</span>{/if}</td>
                   {/each}
@@ -260,9 +295,9 @@
         </div>
 
         <div class="dim">
-          <Figure title="How hard the worst teams play, week by week" note="Average effort of the six worst teams in each week of the season. A line that drops near the end means teams are giving up games for a better pick.">
+          <Figure title="How hard the worst teams play, week by week" note="Average effort of the {worstWord} worst teams in each week of the season. A line that drops near the end means teams are giving up games for a better pick.">
             {#snippet chart()}
-              <LineChart series={effortSeries} yMin={effortMin} yMax={1} yTicks={Math.max(2, Math.round((1 - effortMin) / 0.1))} xLabel={(i) => String(i + 1)} yFormat={(v) => v.toFixed(2)} label="Effort of the six worst teams by week, one line per system" />
+              <LineChart series={effortSeries} yMin={effortMin} yMax={1} yTicks={Math.max(2, Math.round((1 - effortMin) / 0.1))} xLabel={(i) => String(i + 1)} yFormat={(v) => v.toFixed(2)} label="Effort of the {worstWord} worst teams by week, one line per system" />
               <p class="axis">Week of the season</p>
             {/snippet}
             {#snippet table()}
@@ -321,7 +356,7 @@
                   {#if i === shown.league.playoffSpots}<tr class="line"><td colspan="5">Playoff line: teams above it make the playoffs</td></tr>{/if}
                   <tr>
                     <td class="n">{i + 1}</td>
-                    <td>{t.name}</td>
+                    <td><span class="tname"><TeamTile code={t.code} color={t.color} logo={t.logo} size="sm" />{t.name}</span></td>
                     <td class="n">{one(t.wins)}</td>
                     <td class="n">{pctOf(t.pick1)}</td>
                     <td class="n">{pctOf(t.top5, 0)}</td>
@@ -344,4 +379,14 @@
   .standings { display: grid; gap: 8px; }
   .std-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .std-head h2 { margin: 0; font-size: var(--t-lg); font-weight: 600; }
+  .verdict { padding: 16px 20px 14px; border-radius: 6px; }
+  .vline { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: var(--t-lg); font-weight: 500; line-height: 1.2; }
+  .vsys { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; }
+  .vname { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 600; }
+  .vname .mark-1 { border-top-color: #ffffff; }
+  .vname .mark-2 { border-top-color: #ffb27a; }
+  .verdict .status, .verdict p { color: var(--score-ink); }
+  .verdict .jump { color: #ffffff; }
+  .tname { display: inline-flex; align-items: center; gap: 8px; }
+  @media (max-width: 640px) { .vline { font-size: var(--t-md, 1rem); } }
 </style>

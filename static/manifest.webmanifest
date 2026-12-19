@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Lottery Lab",
   "short_name": "Lottery Lab",
-  "description": "Pick a draft lottery system, run simulated seasons, and see how much tanking it allows.",
+  "description": "Pick a draft lottery system, run simulated seasons and see how much tanking it allows.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

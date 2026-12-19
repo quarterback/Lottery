@@ -6,9 +6,16 @@
 @font-face { font-family: 'General Sans'; src: url('/fonts/generalsans-medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'General Sans'; src: url('/fonts/generalsans-semibold.otf') format('opentype'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'General Sans'; src: url('/fonts/generalsans-bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+/* Numerals and verdicts: a condensed face with tabular figures, as score bugs use. */
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 :root {
   --font: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-cond: 'Barlow Condensed', 'Arial Narrow', 'General Sans', sans-serif;
+
+  /* Table rows: dense on a mouse, roomier on touch. */
+  --row: 30px;
 
   /* Five type sizes. */
   --t-xs: 0.8125rem;  /* 13px: small print, chart labels */
@@ -54,6 +61,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
+.cond { font-family: var(--font-cond); font-weight: 700; font-variant-numeric: tabular-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--target); padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); font-size: var(--t-sm); font-weight: 500; cursor: pointer; text-decoration: none; }
@@ -71,6 +79,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (pointer: fine) {
   :root { --target: 40px; }
 }
+@media (pointer: coarse) {
+  :root { --row: 40px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Chips: a short row of choices, with one more chip that opens the full list. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: var(--target); padding: 0 14px; border: 1px solid var(--control); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: var(--t-sm); cursor: pointer; }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #ffffff; font-weight: 600; }
+.chip--more { border-style: dashed; color: var(--accent); font-weight: 600; }
+
+/* Verdict bar: the dark band at the top of a result, with one condensed numeral.
+   Its side padding lines up with a 1280px page column. */
+.verdict { padding-block: 16px 14px; padding-inline: max(clamp(16px, 3vw, 32px), calc((100% - 1280px) / 2 + clamp(16px, 3vw, 32px))); background: var(--score-bg); color: var(--score-ink); }
+.verdict-num { font-family: var(--font-cond); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 4rem; line-height: 0.9; }
+@media (max-width: 640px) { .verdict-num { font-size: 3rem; } }
