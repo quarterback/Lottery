@@ -1,4 +1,4 @@
-// Monte Carlo driver — ported from monte_carlo in engine/lottery_sim.py.
+// Monte Carlo driver: ported from monte_carlo in engine/lottery_sim.py.
 // Runs `runs` independent multi-season simulations and averages the metrics.
 import type { LeagueConfig } from './leagues'
 import { computeMetrics } from './metrics'

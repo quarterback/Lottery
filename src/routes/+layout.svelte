@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../lib/ds/tokens.css'
+  import '../lib/theme.css'
   import '../lib/page.css'
   import { onMount, type Snippet } from 'svelte'
   import Toast from '../lib/ds/Toast.svelte'

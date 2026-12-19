@@ -9,6 +9,8 @@
   import Figure from '../../lib/charts/Figure.svelte'
   import LineChart from '../../lib/charts/LineChart.svelte'
   import About from '../../lib/About.svelte'
+  import TeamTile from '../../lib/ds/TeamTile.svelte'
+  import { loadIdentity, type Identity } from '../../lib/ds/identity'
   import { BRAND, TABS } from '../../lib/site'
   import { LEAGUE_LIST, getLeague } from '../../engine/leagues'
   import { simulateChipWindowLeague, STATUS_LOTTERY, STATUS_PLAYIN, type CWTeam } from '../../engine/chipWindow'
@@ -30,7 +32,15 @@
   let copied = $state(false)
   let aboutOpen = $state(false)
 
+  let identity = $state.raw<Identity | null>(null)
+  const look = (name: string) => ({
+    code: identity?.code(leagueId, name) ?? name.slice(0, 3).toUpperCase(),
+    color: identity?.color(leagueId, name) ?? null,
+    logo: identity?.logo(leagueId, name) ?? null,
+  })
+
   onMount(() => {
+    loadIdentity().then((id) => (identity = id))
     const q = readHash()
     const l = q.get('l')
     if (l && LEAGUE_LIST.some((x) => x.id === l)) leagueId = l
@@ -91,6 +101,7 @@
     const pick = new Map(lottery.map((t, i) => [t.id, i + 1]))
     return [...teams].sort((a, b) => chipsAt(b) - chipsAt(a) || a.wins60 - b.wins60 || a.id - b.id).map((t) => ({ t, chips: chipsAt(t), pick: pick.get(t.id) ?? null }))
   })
+  const lead = $derived(pool.find((r) => r.pick === 1))
   const maxChips = $derived(Math.max(100, ...season.teams.flatMap((t) => [t.chipsStart, ...t.chipTrajectory])))
   const leaders = $derived(pool.slice(0, 2).map((r) => r.t.id))
 
@@ -145,17 +156,19 @@
           Play <Scrub kind="number" label="Seasons" value={seasonsN} min={1} max={20} onchange={(v) => (seasonsN = v)} />
           seasons from seed <Scrub kind="number" label="Seed" value={seed} min={0} max={999999} onchange={(v) => (seed = v)} />.
         </p>
-        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>New seed</button></div>
+        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>Pick a new seed</button></div>
       </div>
     </section>
 
     <div class="results">
       <div class="lede">
         <h1>
-          {#if night === nights - 1}
-            {pool.find((r) => r.pick === 1)?.t.name ?? 'No team'} finishes the window with the most chips and the No. 1 pick.
+          {#if !lead}
+            No team is in the window this season.
+          {:else if night === nights - 1}
+            {lead.t.name} finishes the window with {Math.round(lead.chips)} chips and the No. 1 pick.
           {:else}
-            {pool.find((r) => r.pick === 1)?.t.name ?? 'No team'} leads the window after game {gameNo(night)}.
+            {lead.t.name} leads the window with {Math.round(lead.chips)} chips after game {gameNo(night)}.
           {/if}
         </h1>
         <p>{data.leagueName}, season {season.seasonNum} of {data.seasons.length}. {season.championName} won the title.</p>
@@ -178,9 +191,9 @@
       </div>
 
       <section aria-labelledby="pool-h">
+        <h2 class="tbl-h" id="pool-h">Chip standings after game {gameNo(night)}</h2>
         <div class="scroll" role="region" aria-labelledby="pool-h" tabindex="-1">
-          <table class="data">
-            <caption id="pool-h">Chip standings after game {gameNo(night)}</caption>
+          <table class="data" aria-labelledby="pool-h">
             <thead>
               <tr>
                 <th scope="col" class="n">Pick</th>
@@ -195,7 +208,7 @@
               {#each pool as r (r.t.id)}
                 <tr>
                   <td class="n">{r.pick ?? ''}</td>
-                  <td>{r.t.name}{#if r.t.doubled && r.t.doubleNight === night}<span class="sub">Doubled its bet this game</span>{/if}</td>
+                  <td><span class="tname"><TeamTile {...look(r.t.name)} size="sm" />{r.t.name}</span>{#if r.t.doubled && r.t.doubleNight === night}<span class="sub">Doubled its bet this game</span>{/if}</td>
                   <td class="n">{Math.round(r.chips)}</td>
                   <td class="bar-col" aria-hidden="true"><span class="bar"><span style="width: {Math.min(100, (r.chips / maxChips) * 100)}%"></span></span></td>
                   <td>{statusLabel(r.t.status)}</td>
@@ -224,9 +237,9 @@
       </Figure>
 
       <section aria-labelledby="lb-h">
+        <h2 class="tbl-h" id="lb-h">Across all {count(data.seasonsCount)} seasons</h2>
         <div class="scroll" role="region" aria-labelledby="lb-h" tabindex="-1">
-          <table class="data">
-            <caption id="lb-h">Across all {count(data.seasonsCount)} seasons</caption>
+          <table class="data" aria-labelledby="lb-h">
             <thead><tr><th scope="col">Team</th><th scope="col" class="n">Titles</th><th scope="col" class="n">Playoff trips</th><th scope="col" class="n">Average chips</th></tr></thead>
             <tbody>
               {#each data.leaderboard as r (r.id)}
@@ -246,6 +259,8 @@
 
 <style>
   .intro { font-size: var(--t-sm); margin: 0; }
+  .tbl-h { margin: 0 0 8px; }
+  .tname { display: inline-flex; align-items: center; gap: 8px; }
   .controls { display: grid; gap: 16px; }
   .season-step { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .night { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }

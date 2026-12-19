@@ -1,4 +1,4 @@
-// League configurations — ported from engine/leagues.py.
+// League configurations: ported from engine/leagues.py.
 // Each league scales team count, schedule length, playoff structure, and points
 // system, so any lottery system runs against any league.
 

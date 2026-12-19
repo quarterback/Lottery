@@ -48,7 +48,7 @@ self.addEventListener('fetch', (event) => {
       const hit = await cache.match(req, { ignoreVary: true })
       if (hit) return hit
       const res = await fetch(req)
-      if (res.ok && url.pathname.startsWith('/data/')) cache.put(req, res.clone())
+      if (res.ok && (url.pathname.startsWith('/data/') || url.pathname.startsWith('/logos/'))) cache.put(req, res.clone())
       return res
     })(),
   )

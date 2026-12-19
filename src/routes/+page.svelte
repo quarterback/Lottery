@@ -11,6 +11,10 @@
   import BarChart from '../lib/charts/BarChart.svelte'
   import Key from '../lib/charts/Key.svelte'
   import About from '../lib/About.svelte'
+  import FormulaCard from '../lib/ds/FormulaCard.svelte'
+  import TeamTile from '../lib/ds/TeamTile.svelte'
+  import { loadIdentity, type Identity } from '../lib/ds/identity'
+  import { spell } from '../lib/format'
   import { BRAND, TABS } from '../lib/site'
   import { LEAGUE_LIST, getLeague, type LeagueConfig } from '../engine/leagues'
   import type { MetricsBundle } from '../engine/types'
@@ -38,8 +42,10 @@
   let standingsFor = $state(0)
 
   const league = $derived(getLeague(leagueId))
+  let identity = $state.raw<Identity | null>(null)
 
   onMount(() => {
+    loadIdentity().then((id) => (identity = id))
     const h = location.hash
     if (h.startsWith('#/chip-window')) return void goto('/chip-window', { replaceState: true })
     if (h.startsWith('#/historical')) return void goto('/historical', { replaceState: true })
@@ -126,15 +132,25 @@
     return `${first} ${second}`
   })
 
-  type Measure = { key: keyof MetricsBundle; label: string; note: string; better: 'lower' | 'higher' | 'neither'; fmt: (v: number) => string }
-  const MEASURES: Measure[] = [
-    { key: 'tankCycles', label: 'Teams tanking per season', note: 'Teams that stop trying late in the season to improve their pick.', better: 'lower', fmt: one },
-    { key: 'lateSeasonEffort', label: 'Late-season effort', note: 'How hard the six worst teams play at the end of the season compared with the start. 1.00 is full effort.', better: 'higher', fmt: (v) => v.toFixed(2) },
-    { key: 'repeatTop1Frequency', label: 'Repeat No. 1 picks', note: 'How often a team that won the No. 1 pick wins it again within five years.', better: 'lower', fmt: pct },
-    { key: 'giniTop5', label: 'How concentrated the top five picks are', note: '0 means the picks spread evenly across teams. 1 means one team gets them all.', better: 'lower', fmt: (v) => v.toFixed(2) },
-    { key: 'competitiveBalance', label: 'Spread of team wins', note: 'The standard deviation of wins in a season. Lower means a tighter league.', better: 'lower', fmt: one },
-    { key: 'avgWinsTop3Recipients', label: 'Wins of teams that land a top three pick', note: 'Lower means the worst teams get the best picks.', better: 'neither', fmt: one },
-  ]
+  /** The engine tracks the worst fifth of the league, and never fewer than two teams. */
+  const worstN = (lg: LeagueConfig) => Math.max(2, Math.floor(lg.numTeams / 5))
+
+  const worstWord = $derived(spell(worstN(shown?.league ?? league)))
+
+  type Measure = { key: keyof MetricsBundle; label: string; note: string; how: string; better: 'lower' | 'higher' | 'neither'; fmt: (v: number) => string }
+  const MEASURES = $derived.by((): Measure[] => {
+    const lg = shown?.league ?? league
+    const worst = spell(worstN(lg))
+    const weeks = lg.weeksPerSeason
+    return [
+      { key: 'tankCycles', label: 'Teams tanking per season', note: 'Teams that stop trying late in the season to improve their pick.', how: 'A team counts once in a season if its effort drops below 0.70 in any of the last 8 weeks. The figure is the average across every simulated season.', better: 'lower', fmt: one },
+      { key: 'lateSeasonEffort', label: 'Late-season effort', note: `How hard the ${worst} worst teams play at the end of the season compared with the start. 1.00 is full effort.`, how: `Average effort of the ${worst} worst teams in the last 8 weeks, divided by their average effort in the first ${Math.max(1, weeks - 12)} weeks.`, better: 'higher', fmt: (v) => v.toFixed(2) },
+      { key: 'repeatTop1Frequency', label: 'Repeat No. 1 picks', note: 'How often a team that won the No. 1 pick wins it again within five years.', how: 'Drafts where the No. 1 pick went to a team that also had it in one of the four drafts before, divided by all drafts.', better: 'lower', fmt: pct },
+      { key: 'giniTop5', label: 'How concentrated the top 5 picks are', note: '0 means the picks spread evenly across teams. 1 means one team gets them all.', how: 'Count the top 5 picks each team gets across all seasons, then take the Gini coefficient of those counts.', better: 'lower', fmt: (v) => v.toFixed(2) },
+      { key: 'competitiveBalance', label: 'Spread of team wins', note: 'The standard deviation of wins in a season. Lower means a tighter league.', how: 'The standard deviation of team wins in each season, averaged across every simulated season.', better: 'lower', fmt: one },
+      { key: 'avgWinsTop3Recipients', label: 'Wins of teams that land a top 3 pick', note: 'Lower means the worst teams get the best picks.', how: 'Average wins, in the season before the draft, of each team that gets one of the first three picks.', better: 'neither', fmt: one },
+    ]
+  })
   const BETTER = { lower: 'Lower', higher: 'Higher', neither: 'Your call' }
   function best(m: Measure, i: number): boolean {
     if (!shown || shown.results.length < 2 || m.better === 'neither') return false
@@ -162,6 +178,9 @@
       .map((id) => ({
         id,
         name: lg.teamNames[id] ?? `Team ${id + 1}`,
+        code: identity?.code(lg.id, lg.teamNames[id] ?? '') ?? String(id + 1),
+        color: identity?.color(lg.id, lg.teamNames[id] ?? '') ?? null,
+        logo: identity?.logo(lg.id, lg.teamNames[id] ?? '') ?? null,
         wins: m.avgWinsByTeam.get(id) ?? 0,
         pick1: m.pick1ByTeam.get(id) ?? 0,
         top5: (m.pickDistribution.get(id) ?? []).reduce((s, v) => s + v, 0),
@@ -181,7 +200,7 @@
         <select id="league" class="select" bind:value={leagueId}>
           {#each LEAGUE_LIST as l (l.id)}<option value={l.id}>{l.name}</option>{/each}
         </select>
-        <p class="help">{league.numTeams} teams. {league.playoffSpots} make the playoffs. {league.gamesPerSeason} games a season.</p>
+        <p class="help">The {league.name} has {league.numTeams} teams, {league.gamesPerSeason} games a season and {league.playoffSpots} playoff spots.</p>
       </div>
 
 
@@ -192,11 +211,11 @@
           seasons each, from seed <Scrub kind="number" label="Seed" value={seed} min={0} max={999999} onchange={(v) => (seed = v)} />.
         </p>
         <p class="help">More runs give steadier averages and take longer. The same seed gives the same results every time.</p>
-        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>New seed</button></div>
+        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>Pick a new seed</button></div>
       </div>
       <fieldset class="field">
         <legend>Lottery systems</legend>
-        <p class="help">Pick up to two to compare. Clear one to pick another.</p>
+        <p class="help">Select up to two to compare. Clear one to select another.</p>
         <div class="choices">
           {#each SYSTEM_INFO as s (s.id)}
             {@const i = systems.indexOf(s.id)}
@@ -214,10 +233,10 @@
     <div class="results" aria-busy={progress ? 'true' : 'false'}>
       <div class="lede">
         {#if !systems.length}
-          <h1>Pick a lottery system to start.</h1>
+          <h1>Select a lottery system to start.</h1>
         {:else if shown}
           <h1 class="dim">{lede}</h1>
-          <p class="dim">{shown.league.name}. {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</p>
+          <p class="dim">{shown.league.name}: {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</p>
           <a class="jump" href="#setup">Change the league, systems or runs</a>
         {:else}
           <h1>Simulating seasons.</h1>
@@ -233,36 +252,44 @@
       </div>
 
       {#if shown && systems.length}
-        <div class="scroll dim" role="region" aria-label="How the systems compare" tabindex="-1">
-          <table class="data stack">
-            <caption>How the systems compare</caption>
-            <thead>
-              <tr>
-                <th scope="col">Measure</th>
-                {#each shown.results as r, i (r.system)}
-                  <th scope="col" class="n"><span class="mark-{i + 1}" aria-hidden="true"></span> {systemLabel(r.system)}</th>
-                {/each}
-                <th scope="col">Better when</th>
-              </tr>
-            </thead>
-            <tbody>
-              {#each MEASURES as m (m.key)}
+        <section class="dim" aria-labelledby="cmp-h">
+          <h2 class="tbl-h" id="cmp-h">How the systems compare</h2>
+          <div class="scroll" role="region" aria-labelledby="cmp-h" tabindex="-1">
+            <table class="data stack" aria-labelledby="cmp-h">
+              <thead>
                 <tr>
-                  <th scope="row">{m.label}<span class="sub">{m.note}</span></th>
+                  <th scope="col">Measure</th>
                   {#each shown.results as r, i (r.system)}
-                    <td class="n" class:best={best(m, i)} data-label={systemLabel(r.system)}>{m.fmt(r.m[m.key] as number)}{#if best(m, i)}<span class="sr-only"> (better)</span>{/if}</td>
+                    <th scope="col" class="n"><span class="mark-{i + 1}" aria-hidden="true"></span> {systemLabel(r.system)}</th>
                   {/each}
-                  <td data-label="Better when">{BETTER[m.better]}</td>
+                  <th scope="col">Better when</th>
                 </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {#each MEASURES as m (m.key)}
+                  <tr>
+                    <th scope="row">
+                      <FormulaCard title={m.label} variant="term">
+                        {m.label}
+                        {#snippet card()}<p>{m.how}</p>{/snippet}
+                      </FormulaCard>
+                      <span class="sub">{m.note}</span>
+                    </th>
+                    {#each shown.results as r, i (r.system)}
+                      <td class="n" class:best={best(m, i)} data-label={systemLabel(r.system)}>{m.fmt(r.m[m.key] as number)}{#if best(m, i)}<span class="sr-only"> (better)</span>{/if}</td>
+                    {/each}
+                    <td data-label="Better when">{BETTER[m.better]}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <div class="dim">
-          <Figure title="How hard the worst teams play, week by week" note="Average effort of the six worst teams in each week of the season. A line that drops near the end means teams are giving up games for a better pick.">
+          <Figure title="How hard the worst teams play, week by week" note="Average effort of the {worstWord} worst teams in each week of the season. A line that drops near the end means teams are giving up games for a better pick.">
             {#snippet chart()}
-              <LineChart series={effortSeries} yMin={effortMin} yMax={1} yTicks={Math.max(2, Math.round((1 - effortMin) / 0.1))} xLabel={(i) => String(i + 1)} yFormat={(v) => v.toFixed(2)} label="Effort of the six worst teams by week, one line per system" />
+              <LineChart series={effortSeries} yMin={effortMin} yMax={1} yTicks={Math.max(2, Math.round((1 - effortMin) / 0.1))} xLabel={(i) => String(i + 1)} yFormat={(v) => v.toFixed(2)} label="Effort of the {worstWord} worst teams by week, one line per system" />
               <p class="axis">Week of the season</p>
             {/snippet}
             {#snippet table()}
@@ -314,14 +341,14 @@
           <div class="scroll" role="region" aria-label="Simulated standings" tabindex="-1">
             <table class="data">
               <thead>
-                <tr><th scope="col" class="n">Place</th><th scope="col">Team</th><th scope="col" class="n">Average wins</th><th scope="col" class="n">Chance of No. 1 pick</th><th scope="col" class="n">Chance of a top five pick</th></tr>
+                <tr><th scope="col" class="n">Place</th><th scope="col">Team</th><th scope="col" class="n">Average wins</th><th scope="col" class="n">Chance of No. 1 pick</th><th scope="col" class="n">Chance of a top 5 pick</th></tr>
               </thead>
               <tbody>
                 {#each standings as t, i (t.id)}
                   {#if i === shown.league.playoffSpots}<tr class="line"><td colspan="5">Playoff line: teams above it make the playoffs</td></tr>{/if}
                   <tr>
                     <td class="n">{i + 1}</td>
-                    <td>{t.name}</td>
+                    <td><span class="tname"><TeamTile code={t.code} color={t.color} logo={t.logo} size="sm" />{t.name}</span></td>
                     <td class="n">{one(t.wins)}</td>
                     <td class="n">{pctOf(t.pick1)}</td>
                     <td class="n">{pctOf(t.top5, 0)}</td>
@@ -342,6 +369,8 @@
 
 <style>
   .standings { display: grid; gap: 8px; }
+  .tbl-h { margin: 0 0 8px; }
   .std-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .std-head h2 { margin: 0; font-size: var(--t-lg); font-weight: 600; }
+  .tname { display: inline-flex; align-items: center; gap: 8px; }
 </style>

@@ -1,4 +1,4 @@
-// Historical-season lottery proxy — ported from _run_historical_lottery /
+// Historical-season lottery proxy: ported from _run_historical_lottery /
 // _make_historical_season_result in web/router.py. Given a real season's
 // lottery standings, runs a chosen system's draft_order many times to get the
 // pick-probability distribution, and compares it to the actual lottery result.
@@ -60,7 +60,7 @@ export function runHistoricalLottery(season: HistoricalSeason, system: LotterySy
   for (let id = 0; id < LOTTERY_N; id++) pickCounts.set(id, new Array(LOTTERY_N).fill(0))
 
   for (let r = 0; r < nRuns; r++) {
-    const constraints = makeConstraints(NBA_CONFIG) // fresh each run — independent draws
+    const constraints = makeConstraints(NBA_CONFIG) // fresh each run: independent draws
     const order = system.draftOrder([result], constraints, rng)
     order.forEach((id, pick) => {
       const arr = pickCounts.get(id)

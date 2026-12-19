@@ -1,4 +1,4 @@
-// Metrics — ported from compute_metrics / _gini in engine/lottery_sim.py.
+// Metrics: ported from compute_metrics / _gini in engine/lottery_sim.py.
 import type { LeagueConfig } from './leagues'
 import type { MetricsBundle, RunResult, SeasonResult } from './types'
 

@@ -1,0 +1,16 @@
+/* Lottery Lab color theme: cobalt with a hot orange mark. Loaded after the shared tokens, so it only
+   replaces the brand roles. State colors (over the cap, under the floor, inside the
+   rules) stay shared. Contrast checked: text 4.5:1 or better on white and on the surface,
+   controls 4.5:1 or better on white. */
+:root {
+  --ink: #0c1538;
+  --muted: #46507a;
+  --line: #d3d9f2;
+  --control: #6c7598;
+  --surface: #eef1ff;
+  --accent: #1d3fcf;
+  --accent-strong: #142c9a;
+  --focus: #1d3fcf;
+  --mark: #ff4f1a;
+  --series-1: #1d3fcf;
+}

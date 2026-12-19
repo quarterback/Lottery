@@ -129,10 +129,13 @@
     padding: 0 6px;
     margin: 0 2px;
     border: 0;
-    border-bottom: 3px dotted currentColor;
-    border-radius: var(--radius);
+    border-bottom: 2px dashed currentColor;
+    border-radius: 0;
+    background: none;
     font: inherit;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9em;
     font-variant-numeric: tabular-nums;
     cursor: ew-resize;
     touch-action: none;
@@ -143,8 +146,9 @@
     cursor: text;
     border: 2px solid currentColor;
   }
-  .tone-cap { color: var(--cap); background: var(--cap-tint); }
-  .tone-floor { color: var(--floor); background: var(--floor-tint); }
-  .tone-tax { color: var(--tax); background: var(--tax-tint); }
-  .tone-plain { color: var(--accent); background: var(--surface); }
+  .scrub:hover { background: var(--surface); }
+  .tone-cap { color: var(--cap); }
+  .tone-floor { color: var(--floor); }
+  .tone-tax { color: var(--tax); }
+  .tone-plain { color: var(--accent); }
 </style>

@@ -6,7 +6,7 @@
   let asTable = $state(false)
 </script>
 
-<section class="fig">
+<section class="figure">
   <div class="fig-head">
     <h2>{title}</h2>
     <button type="button" class="btn btn--link" aria-pressed={asTable} onclick={() => (asTable = !asTable)}>{asTable ? 'Show as a chart' : 'Show as a table'}</button>
@@ -20,9 +20,9 @@
 </section>
 
 <style>
-  .fig { display: grid; gap: 8px; }
+  .figure { display: grid; gap: 8px; }
   .fig-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
-  h2 { margin: 0; font-size: var(--t-lg); font-weight: 600; line-height: 1.25; }
+  h2 { margin: 0; }
   .note { margin: 0; color: var(--muted); font-size: var(--t-sm); max-width: 60ch; }
   .scroll { overflow-x: auto; position: relative; }
 </style>
