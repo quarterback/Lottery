@@ -1,8 +1,12 @@
 # Lottery Lab
 
-Lottery Lab tests draft lottery rules. Pick a league and up to two lottery systems, and it plays out many simulated seasons to show how much tanking each system invites and who ends up with the top picks. It lives at lottery.capbuffet.com and is a companion to Cap Buffet.
+Change who gets the first pick in a sports draft and see how the season plays out. [Lottery Lab](https://lottery.capbuffet.com) lets you compare two sets of rules in the same league. It's a companion to [Cap Buffet](https://capbuffet.com).
 
-Three screens:
+Each system makes two choices. One determines who gets the picks. The other estimates how willing teams are to lose games for a better pick, a practice known as tanking.
+
+The **Equal Odds** system gives every team that misses the playoffs the same chance at the first pick. It also assumes teams have little reason to lose. You can [inspect those assumptions](src/engine/systems.ts) separately from [how the game calculates effort](src/engine/simulate.ts).
+
+## Try it
 
 - **Simulator** (`/`) compares up to two systems on the same simulated league.
 - **Chip window** (`/chip-window`) plays out the chip window proposal night by night.
@@ -25,6 +29,12 @@ npm run build    # static site in dist/
 ## Deploy
 
 Vercel builds with `npm run build` and serves `dist/` (see `vercel.json`). Set the project's Node.js version to 22.x in Vercel's settings. The site is a static single page app with an offline service worker, so it installs as an app on phones and desktops.
+
+## How much does the assumption about tanking matter?
+
+In a 25-season test with the NBA settings and seed 42, both runs used the Equal Odds draw. With its usual assumptions, no team fell below 70% effort in the last eight weeks of a season. Substituting only the Current NBA assumption raised that average to 3.44 teams per season.
+
+To repeat the test in the engine, run `simulateRun` with Equal Odds, then run it again with the same settings and only `tankIncentive` borrowed from Current NBA. Compare [`tankCycles`](src/engine/metrics.ts). Each team counts once per season, even if it falls below the threshold several times. These figures describe simulated teams.
 
 ## How it's built
 
