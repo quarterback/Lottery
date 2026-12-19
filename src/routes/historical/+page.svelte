@@ -69,7 +69,7 @@
 <main class="page">
   <div class="cols">
     <section class="settings" aria-labelledby="setup">
-      <h2 id="setup">Pick a season</h2>
+      <h2 id="setup">Choose a season</h2>
 
       <div class="field">
         <label class="label" for="season">NBA season</label>
@@ -82,7 +82,7 @@
 
       <fieldset class="field">
         <legend>Lottery systems</legend>
-        <p class="help">Pick up to two. Only systems that draw a lottery from the standings are here.</p>
+        <p class="help">Select up to two. Only systems that draw a lottery from the standings are here.</p>
         <div class="choices">
           {#each CHOICES as s (s.id)}
             {@const i = systems.indexOf(s.id)}
@@ -116,7 +116,7 @@
       </div>
 
       {#if !systems.length}
-        <p>Pick a lottery system to replay this season.</p>
+        <p>Select a lottery system to replay this season.</p>
       {/if}
 
       {#each reports as rep (rep.systemName)}
@@ -135,7 +135,7 @@
                     <th scope="col" class="n">Difference</th>
                   {/if}
                   <th scope="col" class="n">No. 1 chance</th>
-                  <th scope="col" class="n">Top four chance</th>
+                  <th scope="col" class="n">Top 4 chance</th>
                 </tr>
               </thead>
               <tbody>

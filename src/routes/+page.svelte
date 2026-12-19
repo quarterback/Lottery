@@ -131,9 +131,9 @@
     { key: 'tankCycles', label: 'Teams tanking per season', note: 'Teams that stop trying late in the season to improve their pick.', better: 'lower', fmt: one },
     { key: 'lateSeasonEffort', label: 'Late-season effort', note: 'How hard the six worst teams play at the end of the season compared with the start. 1.00 is full effort.', better: 'higher', fmt: (v) => v.toFixed(2) },
     { key: 'repeatTop1Frequency', label: 'Repeat No. 1 picks', note: 'How often a team that won the No. 1 pick wins it again within five years.', better: 'lower', fmt: pct },
-    { key: 'giniTop5', label: 'How concentrated the top five picks are', note: '0 means the picks spread evenly across teams. 1 means one team gets them all.', better: 'lower', fmt: (v) => v.toFixed(2) },
+    { key: 'giniTop5', label: 'How concentrated the top 5 picks are', note: '0 means the picks spread evenly across teams. 1 means one team gets them all.', better: 'lower', fmt: (v) => v.toFixed(2) },
     { key: 'competitiveBalance', label: 'Spread of team wins', note: 'The standard deviation of wins in a season. Lower means a tighter league.', better: 'lower', fmt: one },
-    { key: 'avgWinsTop3Recipients', label: 'Wins of teams that land a top three pick', note: 'Lower means the worst teams get the best picks.', better: 'neither', fmt: one },
+    { key: 'avgWinsTop3Recipients', label: 'Wins of teams that land a top 3 pick', note: 'Lower means the worst teams get the best picks.', better: 'neither', fmt: one },
   ]
   const BETTER = { lower: 'Lower', higher: 'Higher', neither: 'Your call' }
   function best(m: Measure, i: number): boolean {
@@ -181,7 +181,7 @@
         <select id="league" class="select" bind:value={leagueId}>
           {#each LEAGUE_LIST as l (l.id)}<option value={l.id}>{l.name}</option>{/each}
         </select>
-        <p class="help">{league.numTeams} teams. {league.playoffSpots} make the playoffs. {league.gamesPerSeason} games a season.</p>
+        <p class="help">The {league.name} has {league.numTeams} teams, {league.gamesPerSeason} games a season and {league.playoffSpots} playoff spots.</p>
       </div>
 
 
@@ -192,11 +192,11 @@
           seasons each, from seed <Scrub kind="number" label="Seed" value={seed} min={0} max={999999} onchange={(v) => (seed = v)} />.
         </p>
         <p class="help">More runs give steadier averages and take longer. The same seed gives the same results every time.</p>
-        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>New seed</button></div>
+        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>Pick a new seed</button></div>
       </div>
       <fieldset class="field">
         <legend>Lottery systems</legend>
-        <p class="help">Pick up to two to compare. Clear one to pick another.</p>
+        <p class="help">Select up to two to compare. Clear one to select another.</p>
         <div class="choices">
           {#each SYSTEM_INFO as s (s.id)}
             {@const i = systems.indexOf(s.id)}
@@ -214,10 +214,10 @@
     <div class="results" aria-busy={progress ? 'true' : 'false'}>
       <div class="lede">
         {#if !systems.length}
-          <h1>Pick a lottery system to start.</h1>
+          <h1>Select a lottery system to start.</h1>
         {:else if shown}
           <h1 class="dim">{lede}</h1>
-          <p class="dim">{shown.league.name}. {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</p>
+          <p class="dim">{shown.league.name}: {shown.runs} simulated runs of {shown.seasons} seasons each, seed {shown.seed}.</p>
           <a class="jump" href="#setup">Change the league, systems or runs</a>
         {:else}
           <h1>Simulating seasons.</h1>
@@ -314,7 +314,7 @@
           <div class="scroll" role="region" aria-label="Simulated standings" tabindex="-1">
             <table class="data">
               <thead>
-                <tr><th scope="col" class="n">Place</th><th scope="col">Team</th><th scope="col" class="n">Average wins</th><th scope="col" class="n">Chance of No. 1 pick</th><th scope="col" class="n">Chance of a top five pick</th></tr>
+                <tr><th scope="col" class="n">Place</th><th scope="col">Team</th><th scope="col" class="n">Average wins</th><th scope="col" class="n">Chance of No. 1 pick</th><th scope="col" class="n">Chance of a top 5 pick</th></tr>
               </thead>
               <tbody>
                 {#each standings as t, i (t.id)}

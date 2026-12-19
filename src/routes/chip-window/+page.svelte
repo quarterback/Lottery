@@ -145,7 +145,7 @@
           Play <Scrub kind="number" label="Seasons" value={seasonsN} min={1} max={20} onchange={(v) => (seasonsN = v)} />
           seasons from seed <Scrub kind="number" label="Seed" value={seed} min={0} max={999999} onchange={(v) => (seed = v)} />.
         </p>
-        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>New seed</button></div>
+        <div><button type="button" class="btn" onclick={() => (seed = Math.floor(Math.random() * 1_000_000))}>Pick a new seed</button></div>
       </div>
     </section>
 

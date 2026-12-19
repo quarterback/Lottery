@@ -1,5 +1,6 @@
 // Historical NBA lottery standings and results, 2000-01 through 2025-26.
 // Mechanically ported from data/historical_seasons.py — values are verbatim.
+// ui-text-check: ignore-file (seasonNote() in src/lib/format.ts brings these notes to AP style for display)
 
 export interface HistoricalSeason {
   context: string

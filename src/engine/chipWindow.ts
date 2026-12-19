@@ -1,4 +1,5 @@
 // Chip Window simulator — ported from engine/chip_window_sim.py.
+// ui-text-check: ignore-file (matchup narratives are not shown on screen)
 // A betting-based draft-position mechanic: over the final window of the season,
 // every team wagers chips each night; the winner takes the opponent's stake, and
 // among lottery teams the final chip totals ARE the draft order. Tanking is
