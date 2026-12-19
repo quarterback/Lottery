@@ -1,14 +1,18 @@
-/// <reference types="vitest" />
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import adapter from '@sveltejs/adapter-static'
+import { sveltekit } from '@sveltejs/kit/vite'
+import { defineConfig } from 'vitest/config'
 
-// base: './' keeps asset paths relative so the static build deploys under any
-// host or subpath without config.
 export default defineConfig({
-  plugins: [react()],
-  base: './',
+  plugins: [
+    sveltekit({
+      // Fully client-side single-page app. Every path falls back to index.html,
+      // which the Vercel and Netlify configs already rewrite to.
+      adapter: adapter({ pages: 'dist', assets: 'dist', fallback: 'index.html', strict: false }),
+    }),
+  ],
   test: {
     environment: 'jsdom',
     globals: true,
+    include: ['src/**/*.test.ts'],
   },
 })

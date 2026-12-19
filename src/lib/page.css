@@ -1,0 +1,68 @@
+/* Page layout shared by the three Lottery Lab screens. */
+.page { max-width: 1240px; margin: 0 auto; padding: 16px 16px 80px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 960px) {
+  .cols { grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 48px; }
+}
+.settings { display: grid; gap: 24px; padding: 20px; background: var(--surface); border-radius: var(--radius); }
+.settings h2 { margin: 0; font-size: var(--t-lg); font-weight: 600; }
+.results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; min-width: 0; }
+.results[aria-busy='true'] .dim { opacity: 0.55; transition: opacity 0.2s; }
+
+.lede h1 { margin: 0 0 8px; font-size: var(--t-xl); line-height: 1.2; font-weight: 600; max-width: 36ch; }
+.lede p { margin: 0; color: var(--muted); font-size: var(--t-sm); }
+.status { min-height: 1.5em; font-size: var(--t-sm); display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.status progress { width: 160px; accent-color: var(--accent); }
+
+.field { display: grid; gap: 6px; }
+fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.field legend { padding: 0; margin-bottom: 6px; font-size: var(--t-sm); font-weight: 500; }
+.sentence { font-size: var(--t-md); line-height: 2.2; margin: 0; }
+
+.choices { display: grid; gap: 2px; }
+.choice { display: grid; grid-template-columns: 24px 1fr; gap: 4px 10px; align-items: start; padding: 10px 8px; border-radius: var(--radius); cursor: pointer; }
+.choice:hover { background: var(--bg); }
+.choice input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.choice .name { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.choice .blurb { grid-column: 2; font-size: var(--t-sm); color: var(--muted); }
+.choice.off { cursor: not-allowed; }
+.choice.off .name, .choice.off .blurb { color: var(--control); }
+
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.segmented button { min-height: var(--target); padding: 0 14px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--bg); font-size: var(--t-sm); cursor: pointer; }
+.segmented button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+.scroll { overflow-x: auto; position: relative; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+table.data caption { text-align: left; font-size: var(--t-lg); font-weight: 600; padding-bottom: 8px; }
+table.data th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+table.data tbody th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.data th.n { text-align: right; }
+table.data tr.line td { border-bottom: 2px dashed var(--ink); padding: 4px 10px; font-size: var(--t-xs); font-weight: 600; color: var(--ink); background: var(--surface); }
+table.data .sub { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-xs); max-width: 46ch; }
+table.data .best { font-weight: 700; }
+.axis { margin: 0; text-align: center; font-size: var(--t-xs); color: var(--muted); }
+.mark-1, .mark-2 { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--series-1); vertical-align: middle; }
+.mark-2 { border-top: 3px dashed var(--series-2); }
+.prose { max-width: 62ch; }
+.prose p { margin: 0 0 12px; }
+
+/* Phones: results come first, settings follow with a link to jump to them. */
+.jump { display: inline-block; margin-top: 8px; font-size: var(--t-sm); font-weight: 600; }
+@media (max-width: 959px) {
+  .cols > .settings { order: 2; }
+}
+@media (min-width: 960px) {
+  .jump { display: none; }
+}
+
+/* Phones: the comparison table stacks, one measure per block. */
+@media (max-width: 600px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.stack th[scope='row'] { grid-column: 1 / -1; border: 0; padding: 0; }
+  table.stack td, table.stack td.n { border: 0; padding: 0; text-align: left; white-space: normal; }
+  table.stack td::before { content: attr(data-label); display: block; font-size: var(--t-xs); color: var(--muted); font-weight: 400; }
+}
