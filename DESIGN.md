@@ -38,9 +38,21 @@ Body line height is 1.55; headings 1.2 to 1.35. Classes in `tokens.css`: `.lede`
 
 Font files live in each site's `static/fonts`. Unbounded is under the SIL Open Font License (`Unbounded-OFL.txt`). PP Neue Montreal Mono is a Pangram Pangram font from the owner's licensed set.
 
-## Color
+## Color and identity
 
-Unchanged roles in `tokens.css`. State colors (over the cap, under the floor, inside the rules) always come with a word. Team colors mark team identity only, from jimniels/teamcolors. One accent marks what you can change.
+Each site has its own theme in `src/lib/theme.css`, loaded after the shared tokens. It replaces only the brand roles (ink, muted text, lines, surface, accent, focus, mark and the first chart series). State colors stay shared and always come with a word, and team colors mark team identity only, from jimniels/teamcolors.
+
+| Site | Ink | Accent | Mark | Surface |
+|---|---|---|---|---|
+| Cap Buffet | #1c1030 | violet #5b21b6 | mustard #f5b301 | #f4f0fb |
+| Lottery Lab | #0c1538 | cobalt #1d3fcf | hot orange #ff4f1a | #eef1ff |
+| Ballot Buffet | #29101d | magenta #b3125e | teal #00a19a | #fcedf4 |
+
+Text is 4.5:1 or better on white and on each surface. The mark color is decorative and only appears in the wordmark and icon.
+
+Wordmarks live in `static/wordmark.svg`: a mark and the name in Unbounded, drawn as outlines so they need no font. The marks: payroll bars under a cap line (Cap Buffet), a lottery ball (Lottery Lab) and ranked bars (Ballot Buffet). The app icons in `static` use the same mark on the site's ink.
+
+Share images (`static/og-image.png`, 2400 by 1260) are pixel art cropped to the link preview shape: a coin pusher of cash (Cap Buffet), a claw machine of players (Lottery Lab) and a coin pusher of chips and ballots (Ballot Buffet).
 
 ## Components
 

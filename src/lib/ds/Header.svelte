@@ -10,8 +10,11 @@
     onshare,
     copied = false,
     items = [],
+    wordmark = '/wordmark.svg',
   }: {
     brand: string
+    /** The site's wordmark image, drawn at 30px tall. Pass null to show the brand name as text. */
+    wordmark?: string | null
     tabs: { id: string; label: string; href: string }[]
     active: string
     /** Leave out to hide the Copy link button. */
@@ -22,7 +25,9 @@
 </script>
 
 <header class="hdr">
-  <a class="wm" href="/"><span class="mark" aria-hidden="true"></span>{brand}</a>
+  <a class="wm" href="/">
+    {#if wordmark}<img src={wordmark} alt={brand} height="30" />{:else}<span class="mark" aria-hidden="true"></span>{brand}{/if}
+  </a>
   <nav class="tabs" aria-label="Tools">
     {#each tabs as t (t.id)}
       <a href={t.href} aria-current={active === t.id ? 'page' : undefined}>{t.label}</a>
@@ -53,6 +58,7 @@
   .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding: 8px clamp(16px, 3vw, 32px); border-bottom: 1px solid var(--line); background: var(--bg); }
   .wm { display: flex; align-items: center; gap: 10px; min-height: var(--target); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
   .mark { width: 14px; height: 14px; background: var(--mark); }
+  .wm img { display: block; height: 30px; width: auto; }
   .tabs { display: flex; gap: 24px; flex: 1; overflow-x: auto; scrollbar-width: none; }
   .tabs a { flex: none; display: flex; align-items: center; min-height: var(--target); color: var(--ink); text-decoration: none; font-size: var(--t-sm); font-weight: 500; }
   .tabs a[aria-current='page'] { font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent); }
@@ -66,5 +72,5 @@
   :global(.menu-item) { display: flex; align-items: center; min-height: var(--target); padding: 0 12px; border-radius: var(--radius); font-size: var(--t-sm); cursor: pointer; outline: none; }
   :global(.menu-item[data-highlighted]) { background: var(--surface); }
   :global(.menu-sep) { height: 1px; margin: 6px 4px; background: var(--line); }
-  @media (max-width: 480px) { .wm { font-size: 0.9375rem; gap: 8px; } }
+  @media (max-width: 480px) { .hdr { column-gap: 12px; } .wm { font-size: 0.9375rem; gap: 8px; } .wm img { height: 20px; } }
 </style>
