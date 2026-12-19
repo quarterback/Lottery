@@ -1,0 +1,15 @@
+# Fails the build when user-facing text trips Prosekeep's slop profile:
+# hype, vague authority, editorializing, future-guessing and prose dashes.
+name: Slop check
+on:
+  push:
+  pull_request:
+jobs:
+  slop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm exec --yes --package=github:quarterback/prosekeep -- prosekeep check src --profile slop

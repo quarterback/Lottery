@@ -1,5 +1,5 @@
 // Historical NBA lottery standings and results, 2000-01 through 2025-26.
-// Mechanically ported from data/historical_seasons.py — values are verbatim.
+// Ported from data/historical_seasons.py. Standings are verbatim; the context notes were rewritten in December 2026 (docs/aar-season-blurbs.md).
 // ui-text-check: ignore-file (seasonNote() in src/lib/format.ts brings these notes to AP style for display)
 
 export interface HistoricalSeason {
@@ -14,9 +14,7 @@ export interface HistoricalSeason {
 export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
   '2000-01': {
     context:
-      "2001 Draft · Kwame Brown (Washington, 19W) became the first HS player taken #1 overall. " +
-      "The Chicago Bulls (15W, worst record) were passed over as the Wizards jumped from " +
-      "7th-worst to win the lottery — the second-biggest odds upset of the modern era.",
+      "2001 Draft · Kwame Brown (Washington) was the first high school player taken No. 1. Washington had the third-worst record and moved up in the drawing. Chicago, with the worst record, picked fourth.",
     games: 82,
     lotteryPick1: 'Washington Wizards',
     lotteryTop4: ['Washington Wizards', 'Memphis Grizzlies', 'Atlanta Hawks', 'Chicago Bulls'],
@@ -40,9 +38,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2001-02': {
     context:
-      "2002 Draft · Yao Ming (Houston, 28W) became the first international player " +
-      "taken #1 overall. Chicago Bulls (21W) had the worst record but Houston jumped " +
-      "from 6th-worst to win the lottery — an early sign that odds don't guarantee outcomes.",
+      "2002 Draft · Yao Ming (Houston) was the first international player taken No. 1 without playing in the U.S. college system. Houston won from the fifth-worst record. Chicago, with the worst record, picked second.",
     games: 82,
     lotteryPick1: 'Houston Rockets',
     lotteryTop4: ['Houston Rockets', 'Chicago Bulls', 'Golden State Warriors', 'Memphis Grizzlies'],
@@ -66,9 +62,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2002-03': {
     context:
-      "2003 Draft · LeBron James (Cleveland, 17W) was the consensus #1 overall pick. " +
-      "Cleveland had the worst record and won the lottery naturally — one of the most " +
-      "anticipated drafts in NBA history. Carmelo, Bosh, and Wade all followed at 3-5.",
+      "2003 Draft · Cleveland tied for the worst record and won the drawing. LeBron James went No. 1. Carmelo Anthony, Chris Bosh and Dwyane Wade went third through fifth.",
     games: 82,
     lotteryPick1: 'Cleveland Cavaliers',
     lotteryTop4: ['Cleveland Cavaliers', 'Denver Nuggets', 'Toronto Raptors', 'Washington Wizards'],
@@ -92,9 +86,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2003-04': {
     context:
-      "2004 Draft · Dwight Howard (Orlando, 21W) jumped from 8th-worst to claim #1. " +
-      "The expansion Charlotte Bobcats (joining the NBA in 2004-05) received the #2 pick " +
-      "via an expansion allocation — not through the lottery drawing. Emeka Okafor went #2.",
+      "2004 Draft · Orlando had the worst record (21-61), won the drawing and took Dwight Howard. The expansion Charlotte Bobcats picked second and took Emeka Okafor.",
     games: 82,
     lotteryPick1: 'Orlando Magic',
     lotteryTop4: ['Orlando Magic', 'Chicago Bulls', 'LA Clippers', 'Atlanta Hawks'],
@@ -118,9 +110,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2004-05': {
     context:
-      "2005 Draft · Andrew Bogut (Milwaukee, 30W) went #1 after the Bucks won the lottery " +
-      "from the 4th-worst position. Charlotte Bobcats (18W) had the worst record in their " +
-      "expansion debut. The lottery was notable for the sheer number of bad teams.",
+      "2005 Draft · Milwaukee won from the sixth-worst record and took Andrew Bogut. Atlanta, with the worst record (13-69), picked second.",
     games: 82,
     lotteryPick1: 'Milwaukee Bucks',
     lotteryTop4: ['Milwaukee Bucks', 'Atlanta Hawks', 'Utah Jazz', 'New Orleans Hornets'],
@@ -144,9 +134,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2005-06': {
     context:
-      "2006 Draft · Andrea Bargnani (Toronto, 27W) became the first Italian-born player " +
-      "taken #1 overall. Toronto jumped from the 7th lottery seed to win — " +
-      "a decision widely questioned in retrospect as Gay, Roy, and LaMarcus Aldridge followed.",
+      "2006 Draft · Toronto won from the fifth-worst record and took Andrea Bargnani, the first Italian player taken No. 1.",
     games: 82,
     lotteryPick1: 'Toronto Raptors',
     lotteryTop4: ['Toronto Raptors', 'Charlotte Bobcats', 'Portland Trail Blazers', 'New York Knicks'],
@@ -170,9 +158,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2006-07': {
     context:
-      "2007 Draft · Greg Oden (Portland, 32W) went #1 after the Trail Blazers jumped from " +
-      "6th-worst to win the lottery over Kevin Durant. Oden's career was derailed by knee injuries; " +
-      "Seattle (35W) selected Durant at #2 — the pick that launched a dynasty.",
+      "2007 Draft · Portland won from the sixth-worst record and took Greg Oden. Seattle picked second and took Kevin Durant. Memphis and Boston, the two worst teams, picked fourth and fifth.",
     games: 82,
     lotteryPick1: 'Portland Trail Blazers',
     lotteryTop4: ['Portland Trail Blazers', 'Seattle SuperSonics', 'Atlanta Hawks', 'Memphis Grizzlies'],
@@ -196,9 +182,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2007-08': {
     context:
-      "2008 Draft · Derrick Rose (Chicago, 33W) pulled off one of the biggest upsets in " +
-      "lottery history, jumping from the 9th seed (1.7% odds!) to claim #1. " +
-      "The Miami Heat (15W, worst record) walked away empty-handed.",
+      "2008 Draft · Chicago won with the ninth-worst record, a 1.7% chance, the biggest jump under the pre-2019 odds. Miami, with the worst record, picked second.",
     games: 82,
     lotteryPick1: 'Chicago Bulls',
     lotteryTop4: ['Chicago Bulls', 'Miami Heat', 'Minnesota Timberwolves', 'Seattle SuperSonics'],
@@ -222,9 +206,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2008-09': {
     context:
-      "2009 Draft · Blake Griffin (LA Clippers, 19W) went #1 to a Clippers team that had " +
-      "the worst record. Griffin missed his entire rookie season to injury, then burst onto " +
-      "the scene in 2010-11 with his athletic dunks and Rookie of the Year award.",
+      "2009 Draft · The Clippers had the worst record and won. Blake Griffin went No. 1, missed the season with a knee injury, and won Rookie of the Year in 2010-11.",
     games: 82,
     lotteryPick1: 'LA Clippers',
     lotteryTop4: ['LA Clippers', 'Memphis Grizzlies', 'Oklahoma City Thunder', 'Sacramento Kings'],
@@ -248,9 +230,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2009-10': {
     context:
-      "2010 Draft · John Wall (Washington, 26W) went #1 as the Wizards won the lottery " +
-      "from the 3rd-worst position. The New Jersey Nets (12W) had the worst record but " +
-      "finished empty-handed. Wall became one of the fastest point guards of his generation.",
+      "2010 Draft · Washington won from the fifth-worst record and took John Wall. New Jersey, 12-70 and the worst team, picked third.",
     games: 82,
     lotteryPick1: 'Washington Wizards',
     lotteryTop4: ['Washington Wizards', 'Philadelphia 76ers', 'New Jersey Nets', 'Minnesota Timberwolves'],
@@ -274,9 +254,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2010-11': {
     context:
-      "2011 Draft · Kyrie Irving (Cleveland, 19W) went #1 as the Cavaliers won the lottery " +
-      "from the 2nd-worst seed. Cleveland was rebuilding after LeBron's departure to Miami, " +
-      "and Irving quickly proved to be a worthy cornerstone. Utah got #3 via lottery jump.",
+      "2011 Draft · Cleveland won with a pick owed by the Clippers, a 2.8% chance, and took Kyrie Irving. Minnesota, with the worst record, picked second.",
     games: 82,
     lotteryPick1: 'Cleveland Cavaliers',
     lotteryTop4: ['Cleveland Cavaliers', 'Minnesota Timberwolves', 'Utah Jazz', 'LA Clippers'],
@@ -300,9 +278,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2011-12': {
     context:
-      "2012 Draft · Anthony Davis (New Orleans, 21W in 66 games) went #1 as the Hornets " +
-      "won the lottery from the top seed. This was a 66-game lockout season. " +
-      "Davis became arguably the most physically gifted big man of his generation.",
+      "2012 Draft · In the 66-game lockout season, New Orleans won from the fourth-worst record and took Anthony Davis. Charlotte, 7-59, the worst winning percentage in league history, picked second.",
     games: 66,
     lotteryPick1: 'New Orleans Hornets',
     lotteryTop4: ['New Orleans Hornets', 'Charlotte Bobcats', 'Washington Wizards', 'Cleveland Cavaliers'],
@@ -326,9 +302,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2012-13': {
     context:
-      "2013 Draft · Anthony Bennett (Cleveland, 24W) went #1 in one of the most surprising " +
-      "#1 picks in draft history. Cleveland jumped from 4th-worst to win. Bennett became " +
-      "a notorious bust, the most criticized top pick of the modern era.",
+      "2013 Draft · Cleveland won from the third-worst record and took Anthony Bennett, who started 12 games in four NBA seasons. Orlando, with the worst record, picked second.",
     games: 82,
     lotteryPick1: 'Cleveland Cavaliers',
     lotteryTop4: ['Cleveland Cavaliers', 'Orlando Magic', 'Washington Wizards', 'Charlotte Bobcats'],
@@ -352,9 +326,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2013-14': {
     context:
-      "2014 Draft · Andrew Wiggins (Cleveland, 33W) went #1 after the Cavaliers AGAIN " +
-      "jumped from the 9th seed — their third unlikely lottery win in four years. " +
-      "Cleveland then traded Wiggins to Minnesota for Kevin Love.",
+      "2014 Draft · Cleveland won with the ninth-worst record, 1.7% odds, its third lottery win in four years. The Cavaliers took Andrew Wiggins and traded him to Minnesota for Kevin Love. Milwaukee, with the worst record, picked second.",
     games: 82,
     lotteryPick1: 'Cleveland Cavaliers',
     lotteryTop4: ['Cleveland Cavaliers', 'Milwaukee Bucks', 'Philadelphia 76ers', 'Orlando Magic'],
@@ -378,9 +350,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2014-15': {
     context:
-      "2015 Draft · Karl-Anthony Towns (Minnesota, 16W) went #1 as the Timberwolves " +
-      "had the worst record and won the lottery naturally. Towns immediately became " +
-      "one of the best young big men in the league.",
+      "2015 Draft · Minnesota had the worst record (16-66), won the drawing and took Karl-Anthony Towns.",
     games: 82,
     lotteryPick1: 'Minnesota Timberwolves',
     lotteryTop4: ['Minnesota Timberwolves', 'Los Angeles Lakers', 'Philadelphia 76ers', 'New York Knicks'],
@@ -404,9 +374,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2015-16': {
     context:
-      "2016 Draft · Ben Simmons (Philadelphia, 10W) went #1 as the 76ers had the worst " +
-      "record in the NBA — the culmination of 'The Process.' Brooklyn's pick (held by Boston " +
-      "via trade) landed the #3 slot, going to Boston who took Jaylen Brown.",
+      "2016 Draft · Philadelphia had the worst record (10-72), won the drawing and took Ben Simmons. Boston held Brooklyn's pick at No. 3 and took Jaylen Brown.",
     games: 82,
     lotteryPick1: 'Philadelphia 76ers',
     lotteryTop4: ['Philadelphia 76ers', 'Los Angeles Lakers', 'Brooklyn Nets', 'Phoenix Suns'],
@@ -430,9 +398,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2016-17': {
     context:
-      "2017 Draft · Markelle Fultz (Philadelphia, 28W) went #1 as the 76ers won the lottery " +
-      "from the 3rd seed. The Brooklyn Nets' pick (held by Boston via a prior trade) landed " +
-      "#3 — Jayson Tatum. Boston was actually a playoff team (53W); it was Brooklyn's pick slot.",
+      "2017 Draft · Boston won the drawing with Brooklyn's pick slot, then traded down. Philadelphia took Markelle Fultz at No. 1; Boston took Jayson Tatum at No. 3.",
     games: 82,
     lotteryPick1: 'Philadelphia 76ers',
     lotteryTop4: ['Philadelphia 76ers', 'Los Angeles Lakers', 'Brooklyn Nets', 'Phoenix Suns'],
@@ -456,9 +422,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2017-18': {
     context:
-      "2018 Draft · DeAndre Ayton (Phoenix, 21W) went #1 as the Suns won the lottery. " +
-      "Luka Doncic went #3 to Atlanta, then was immediately traded to Dallas for Trae Young. " +
-      "The draft is considered one of the best in recent memory.",
+      "2018 Draft · Phoenix had the worst record (21-61), won its first lottery and took Deandre Ayton. Atlanta picked Luka Doncic at No. 3 and traded him to Dallas for Trae Young.",
     games: 82,
     lotteryPick1: 'Phoenix Suns',
     lotteryTop4: ['Phoenix Suns', 'Sacramento Kings', 'Atlanta Hawks', 'Memphis Grizzlies'],
@@ -482,9 +446,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2018-19': {
     context:
-      "2019 Draft · Zion Williamson (New Orleans, 33W) landed in New Orleans after the Pelicans " +
-      "jumped from 7th-worst with just 6% odds. Duke's Zion was the most hyped prospect since " +
-      "LeBron, and the leap saved the franchise's fan base after the Anthony Davis trade.",
+      "2019 Draft · New Orleans won from the seventh-worst record, 6% odds, months after agreeing to trade Anthony Davis, and took Zion Williamson. Memphis, with the second-worst record, picked second and took Ja Morant.",
     games: 82,
     lotteryPick1: 'New Orleans Pelicans',
     lotteryTop4: ['New Orleans Pelicans', 'Memphis Grizzlies', 'New York Knicks', 'Los Angeles Lakers'],
@@ -508,9 +470,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2019-20': {
     context:
-      "2020 Draft · Anthony Edwards (Minnesota, 19W) went #1 in a season shortened to " +
-      "~65-72 games due to the COVID-19 pandemic. The season resumed in a 'bubble' at " +
-      "Disney World. Edwards has since become one of the game's elite stars.",
+      "2020 Draft · Minnesota won from the third-worst record in the pandemic-shortened season and took Anthony Edwards. Golden State, with the worst record, picked second.",
     games: 72,
     lotteryPick1: 'Minnesota Timberwolves',
     lotteryTop4: ['Minnesota Timberwolves', 'Golden State Warriors', 'Charlotte Hornets', 'Chicago Bulls'],
@@ -534,9 +494,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2020-21': {
     context:
-      "2021 Draft · Cade Cunningham (Detroit, 20W) went #1 as the Pistons had the worst " +
-      "record and won the lottery naturally. Cunningham was a rare consensus top pick. " +
-      "The season saw limited fans due to lingering COVID-19 restrictions.",
+      "2021 Draft · Detroit won from the second-worst record and took Cade Cunningham. Houston, with the worst record, picked second and took Jalen Green.",
     games: 72,
     lotteryPick1: 'Detroit Pistons',
     lotteryTop4: ['Detroit Pistons', 'Houston Rockets', 'Cleveland Cavaliers', 'Toronto Raptors'],
@@ -560,9 +518,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2021-22': {
     context:
-      "2022 Draft · Paolo Banchero (Orlando, 22W) went #1 after the Magic won the lottery " +
-      "from the 1st seed. Orlando had the worst record in the NBA. Banchero won the " +
-      "2022-23 Rookie of the Year award, vindicating the pick.",
+      "2022 Draft · Orlando had the worst record (22-60), won the drawing and took Paolo Banchero. Oklahoma City picked second.",
     games: 82,
     lotteryPick1: 'Orlando Magic',
     lotteryTop4: ['Orlando Magic', 'Oklahoma City Thunder', 'Houston Rockets', 'Sacramento Kings'],
@@ -586,9 +542,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2022-23': {
     context:
-      "2023 Draft · Victor Wembanyama (San Antonio, 22W) was the most celebrated prospect " +
-      "since LeBron James. The Spurs jumped from 3rd-worst to win — but it hardly mattered " +
-      "since Wemby was the consensus #1 pick regardless of which team won.",
+      "2023 Draft · San Antonio won from the second-worst record and took Victor Wembanyama. Detroit, with the worst record, picked fifth.",
     games: 82,
     lotteryPick1: 'San Antonio Spurs',
     lotteryTop4: ['San Antonio Spurs', 'Charlotte Hornets', 'Portland Trail Blazers', 'Houston Rockets'],
@@ -612,9 +566,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2023-24': {
     context:
-      "2024 Draft · Zaccharie Risacher (Atlanta, 36W) stunned the lottery as the Hawks " +
-      "jumped from 8th-worst — beating long odds to land the #1 pick. " +
-      "The Detroit Pistons (14W, worst record) finished empty-handed despite 14.0% odds.",
+      "2024 Draft · Atlanta won from the 10th-worst record, a 3% chance, and took Zaccharie Risacher. Detroit, with the worst record (14-68), picked fifth.",
     games: 82,
     lotteryPick1: 'Atlanta Hawks',
     lotteryTop4: ['Atlanta Hawks', 'Washington Wizards', 'Houston Rockets', 'San Antonio Spurs'],
@@ -638,9 +590,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2024-25': {
     context:
-      "2025 Draft · Cooper Flagg (Dallas, 26W) was the most anticipated Duke prospect in years. " +
-      "Dallas had a difficult rebuild season and won the lottery to select the versatile forward " +
-      "with the #1 pick. Flagg is expected to revitalize the franchise.",
+      "2025 Draft · Dallas won from the seventh-worst record, a 6.5% chance, and took Cooper Flagg.",
     games: 82,
     lotteryPick1: 'Dallas Mavericks',
     lotteryTop4: ['Dallas Mavericks', 'Philadelphia 76ers', 'Charlotte Hornets', 'Washington Wizards'],
@@ -664,9 +614,7 @@ export const HISTORICAL_SEASONS: Record<string, HistoricalSeason> = {
 
   '2025-26': {
     context:
-      "2025-26 Season · The regular season is currently wrapping up (April 2026). " +
-      "The lottery has not yet been held — results are TBD (May 2026). " +
-      "Standings below reflect approximate current records.",
+      "2025-26 Season · The lottery has not been drawn. Standings shown are approximate.",
     games: 82,
     lotteryPick1: 'TBD',
     lotteryTop4: [],

@@ -1,7 +1,7 @@
 // A seeded PRNG that mirrors the surface of Python's `random.Random` used by the
 // original engine: random(), uniform(), gauss(), betavariate(), choice(),
 // shuffle(). We target STATISTICAL parity, not bit-exact parity with CPython's
-// Mersenne Twister — this is a Monte Carlo tool, so faithful distributions and
+// Mersenne Twister: this is a Monte Carlo tool, so faithful distributions and
 // algorithms are what matter, and results converge to the same metrics.
 //
 // The base uniform stream is mulberry32 (same generator the Cap Buffet roster
@@ -28,7 +28,7 @@ export class RNG {
     return a + (b - a) * this.random()
   }
 
-  /** Normal variate via Box–Muller. */
+  /** Normal variate via Box-Muller. */
   gauss(mu: number, sigma: number): number {
     let u1 = this.random()
     const u2 = this.random()
@@ -37,7 +37,7 @@ export class RNG {
     return mu + sigma * mag * Math.cos(2 * Math.PI * u2)
   }
 
-  /** Gamma variate (shape k, scale θ) via Marsaglia–Tsang. */
+  /** Gamma variate (shape k, scale θ) via the Marsaglia and Tsang method. */
   private gamma(k: number, theta: number): number {
     if (k < 1) {
       // Boost: gamma(k) = gamma(k+1) * U^(1/k)
@@ -74,7 +74,7 @@ export class RNG {
     return seq[Math.floor(this.random() * seq.length)]!
   }
 
-  /** In-place Fisher–Yates matching Python's random.shuffle order. */
+  /** In-place Fisher-Yates matching Python's random.shuffle order. */
   shuffle<T>(x: T[]): void {
     for (let i = x.length - 1; i >= 1; i--) {
       const j = Math.floor(this.random() * (i + 1))

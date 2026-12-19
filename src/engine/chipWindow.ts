@@ -1,9 +1,9 @@
-// Chip Window simulator — ported from engine/chip_window_sim.py.
+// Chip Window simulator: ported from engine/chip_window_sim.py.
 // ui-text-check: ignore-file (matchup narratives are not shown on screen)
 // A betting-based draft-position mechanic: over the final window of the season,
 // every team wagers chips each night; the winner takes the opponent's stake, and
 // among lottery teams the final chip totals ARE the draft order. Tanking is
-// structurally impossible — you can only gain position by winning.
+// structurally impossible: you can only gain position by winning.
 //
 // Statistical (not bit-exact) parity with the Python original. The RNG draw
 // order is preserved so a given seed is reproducible within this engine.
@@ -520,27 +520,27 @@ function buildNarrative(c: NarrativeCtx): string {
   const isLot = (t: CWTeam) => t.status === STATUS_LOTTERY
   if (c.homeDbl) {
     return c.homeRank && c.homeRank > 1
-      ? `Double night — winner earns 2× chips · ${h.name} moves to #${c.homeRank - 1} if they win`
-      : `Double night — winner earns 2× chips · ${h.name} declared the double`
+      ? `Double night: winner earns 2× chips · ${h.name} moves to #${c.homeRank - 1} if they win`
+      : `Double night: winner earns 2× chips · ${h.name} declared the double`
   }
-  if (c.homeFatigue && h.status === STATUS_SAFE) return `[REST] ${h.name} ${isLot(a) ? 'back-to-back fatigue' : 'resting starters'} — playing down to the level tonight`
-  if (c.awayFatigue && a.status === STATUS_SAFE) return `[REST] ${a.name} ${isLot(h) ? 'back-to-back fatigue' : 'resting starters'} — playing down to the level tonight`
-  if (h.rallyMode && isLot(h)) return `RALLY — ${h.name} nothing to lose — going all-in`
-  if (a.rallyMode && isLot(a)) return `RALLY — ${a.name} nothing to lose — going all-in`
-  if (c.homeHs) return `HOT — ${h.name} on a surge (+${Math.round(h.hotStreakBoost * 100)}% win prob tonight)`
-  if (c.awayHs) return `HOT — ${a.name} on a surge (+${Math.round(a.hotStreakBoost * 100)}% win prob tonight)`
+  if (c.homeFatigue && h.status === STATUS_SAFE) return `[REST] ${h.name} ${isLot(a) ? 'back-to-back fatigue' : 'resting starters'}: playing down to the level tonight`
+  if (c.awayFatigue && a.status === STATUS_SAFE) return `[REST] ${a.name} ${isLot(h) ? 'back-to-back fatigue' : 'resting starters'}: playing down to the level tonight`
+  if (h.rallyMode && isLot(h)) return `RALLY: ${h.name} nothing to lose: going all-in`
+  if (a.rallyMode && isLot(a)) return `RALLY: ${a.name} nothing to lose: going all-in`
+  if (c.homeHs) return `HOT: ${h.name} on a surge (+${Math.round(h.hotStreakBoost * 100)}% win prob tonight)`
+  if (c.awayHs) return `HOT: ${a.name} on a surge (+${Math.round(a.hotStreakBoost * 100)}% win prob tonight)`
   if (isLot(h) && isLot(a) && c.homeRank && c.awayRank) {
     const gap = Math.abs(c.homeChips - c.awayChips)
     return gap <= 15
-      ? `#${c.homeRank} vs #${c.awayRank} — gap is only ${gap.toFixed(0)} chips`
-      : `#${c.homeRank} vs #${c.awayRank} — winner leads by ${(gap + Math.max(c.homeWager, c.awayWager)).toFixed(0)}+ chips`
+      ? `#${c.homeRank} vs #${c.awayRank}: gap is only ${gap.toFixed(0)} chips`
+      : `#${c.homeRank} vs #${c.awayRank}: winner leads by ${(gap + Math.max(c.homeWager, c.awayWager)).toFixed(0)}+ chips`
   }
-  if (h.isPickSwapHolder && isLot(a)) return `${h.name} hold swap rights — bidding to deny ${a.name} chip gains`
-  if (a.isPickSwapHolder && isLot(h)) return `${a.name} hold swap rights — bidding to deny ${h.name} chip gains`
-  if (h.status === STATUS_SAFE && isLot(a)) return `${h.name} playoff team — chip stakes for ${a.name} draft position`
-  if (a.status === STATUS_SAFE && isLot(h)) return `${a.name} playoff team — chip stakes for ${h.name} draft position`
-  if (isLot(h) && c.homeChips <= h.chipsStart + 5) return `${h.name} at floor — nothing to lose`
-  if (isLot(a) && c.awayChips <= a.chipsStart + 5) return `${a.name} at floor — nothing to lose`
-  if (h.status === STATUS_PLAYIN || a.status === STATUS_PLAYIN) return 'Play-in seeding battle — both teams need the win'
-  return `${h.name} vs ${a.name} — chip window game ${c.nightIdx + 1}`
+  if (h.isPickSwapHolder && isLot(a)) return `${h.name} hold swap rights: bidding to deny ${a.name} chip gains`
+  if (a.isPickSwapHolder && isLot(h)) return `${a.name} hold swap rights: bidding to deny ${h.name} chip gains`
+  if (h.status === STATUS_SAFE && isLot(a)) return `${h.name} playoff team: chip stakes for ${a.name} draft position`
+  if (a.status === STATUS_SAFE && isLot(h)) return `${a.name} playoff team: chip stakes for ${h.name} draft position`
+  if (isLot(h) && c.homeChips <= h.chipsStart + 5) return `${h.name} at floor: nothing to lose`
+  if (isLot(a) && c.awayChips <= a.chipsStart + 5) return `${a.name} at floor: nothing to lose`
+  if (h.status === STATUS_PLAYIN || a.status === STATUS_PLAYIN) return 'Play-in seeding battle: both teams need the win'
+  return `${h.name} vs ${a.name}: chip window game ${c.nightIdx + 1}`
 }

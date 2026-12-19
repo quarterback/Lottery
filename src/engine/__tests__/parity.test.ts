@@ -1,5 +1,5 @@
 // Statistical-parity golden test: the TS engine uses a different PRNG than the
-// Python original, so metrics can't match bit-for-bit — but the odds tables,
+// Python original, so metrics can't match bit-for-bit: but the odds tables,
 // effort model, and formulas are faithful, so averaged Monte Carlo metrics must
 // land close to the Python reference. Reference values were generated from
 // engine/lottery_sim.py: monte_carlo(system, runs=40, seasons=15, seed=42, nba).
@@ -22,7 +22,7 @@ describe('engine statistical parity with Python reference', () => {
   for (const [name, ref] of Object.entries(PY)) {
     it(`${name} metrics land near the Python reference`, () => {
       const m = monteCarlo(SYSTEM_MAP.get(name)!, NBA_CONFIG, OPTS)
-      // Competitive balance and the win curve are RNG-robust structural signatures.
+      // Competitive balance and the win curve are structural signatures that hold across random seeds.
       expect(m.competitiveBalance).toBeGreaterThan(ref.balance - 3)
       expect(m.competitiveBalance).toBeLessThan(ref.balance + 3)
       expect(m.avgWinsByRank[0]!).toBeGreaterThan(ref.rankFirst - 5)

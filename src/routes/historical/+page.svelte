@@ -56,16 +56,6 @@
     systems = on ? [...systems, id].slice(0, MAX_SYSTEMS) : systems.filter((s) => s !== id)
   }
 
-  /** The real winner's chance at No. 1 under each system shown, as one sentence. */
-  const odds = $derived.by(() => {
-    if (season.seasonPending) return ''
-    const parts = reports.flatMap((rep) => {
-      const row = rep.rows.find((r) => r.name === season.lotteryPick1)
-      return row ? [`${pctOf(row.pick1)} under ${systemLabel(rep.systemName)}`] : []
-    })
-    return parts.length ? `Their chance at the No. 1 pick: ${parts.join(', ')}.` : ''
-  })
-
   function moved(delta: number | null): string {
     if (delta === null) return 'Not known'
     if (delta === 0) return 'Same'
@@ -130,7 +120,6 @@
             {seasonKey}: the {season.lotteryPick1} won the No. 1 pick.
           {/if}
         </h1>
-        {#if odds.length}<p>{odds}</p>{/if}
         <p class="prose">{seasonNote(season.context)}</p>
         <a class="jump" href="#setup">Change the season or systems</a>
       </div>

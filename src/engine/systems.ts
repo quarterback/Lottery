@@ -1,4 +1,4 @@
-// The lottery systems — ported from engine/lottery_sim.py.
+// The lottery systems: ported from engine/lottery_sim.py.
 // Each system implements LotterySystem: a draftOrder() that turns the latest
 // season's standings into a pick order, and a tankIncentive() that tells the
 // season sim how much losing helps a given team's lottery position.

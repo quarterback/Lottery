@@ -1,4 +1,4 @@
-// Season + multi-season simulation — ported from engine/lottery_sim.py.
+// Season + multi-season simulation: ported from engine/lottery_sim.py.
 import type { LeagueConfig } from './leagues'
 import { RNG } from './rng'
 import { h2hKey, type DraftConstraints, type LotterySystem, type RunResult, type SeasonResult, type Standing, type Team } from './types'

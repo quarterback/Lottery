@@ -24,7 +24,7 @@ export function seasonNote(text: string): string {
   return text
     .replace(/(\d{4}) Draft · /g, '$1 draft: ')
     .replace(/ · /g, '. ')
-    .replace(/\s+—\s+/g, ', ')
+    .replace(/\s+\u2014\s+/g, ', ')
     .replace(/#(\d+)/g, 'No. $1')
     .replace(/\b(\d+)W\b/g, (_, w) => `${w} wins`)
     .replace(/\b([1-9])(st|nd|rd|th)\b/g, (_, d) => ORDINALS[Number(d)]!)

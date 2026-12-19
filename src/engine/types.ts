@@ -1,4 +1,4 @@
-// Core engine types — ported from the dataclasses in engine/lottery_sim.py.
+// Core engine types: ported from the dataclasses in engine/lottery_sim.py.
 import type { RNG } from './rng'
 
 export interface Team {
