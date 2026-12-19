@@ -139,6 +139,7 @@ The visible name of an input, select, slider or number.
 A value the reader can drag, nudge or type inside a sentence, such as "Run 30 simulations of 15 seasons each."
 
 - The sentence reads correctly at every value, so the words around the number must work for both 1 and many.
+- The number always shows as a numeral, so the sentence never starts with it.
 - The control's accessible name is a noun phrase: "Simulated runs," "Seasons per run."
 
 ### Help text
